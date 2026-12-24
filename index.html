@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retail Sales Portal | Sign In, Customer & Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .hidden { display: none !important; }
+    .tab-active { background-color: #2563eb; color: #fff; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+  <!-- ===================== 1. AUTH PAGE (SIGN IN / REGISTER) ===================== -->
+  <div id="authView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-slate-900 text-white px-6 py-5 text-center">
+        <h1 class="text-xl font-bold tracking-tight">Retail Sales &amp; Analytics</h1>
+        <p class="text-xs text-slate-300 mt-1">Aditya University • DBMS Project (`RetailSalesAnalytics`)</p>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Role Selector -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+          <button id="roleCustomerBtn" onclick="setRole('customer')" class="py-2 rounded-lg text-xs font-semibold bg-white shadow text-blue-700 transition">Customer Login</button>
+          <button id="roleAdminBtn" onclick="setRole('admin')" class="py-2 rounded-lg text-xs font-semibold text-slate-600 transition">Admin Login</button>
+        </div>
+
+        <!-- Auth Mode Toggle -->
+        <div class="flex justify-center gap-4 text-xs font-medium border-b border-slate-200 pb-2">
+          <button id="modeSignInBtn" onclick="setAuthMode('signin')" class="text-blue-600 border-b-2 border-blue-600 pb-1">Sign In</button>
+          <button id="modeRegisterBtn" onclick="setAuthMode('register')" class="text-slate-500 pb-1">Create Account</button>
+        </div>
+
+        <!-- Form -->
+        <form id="authForm" onsubmit="handleAuth(event)" class="space-y-3">
+          <div id="nameField" class="hidden">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Full Name</label>
+            <input id="authName" type="text" placeholder="e.g., Aarav Sharma" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Email Address</label>
+            <input id="authEmail" type="email" required value="customer@retail.com" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Password</label>
+            <input id="authPassword" type="password" required value="123456" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+          <button type="submit" id="authSubmitBtn" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition">
+            Sign In as Customer
+          </button>
+        </form>
+
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="flex-shrink mx-3 text-[11px] text-slate-400 uppercase">Or</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+
+        <!-- Google Sign-In Demo Button -->
+        <button onclick="handleGoogleSignIn()" class="w-full py-2.5 border border-slate-300 hover:bg-slate-50 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <p class="text-[11px] text-center text-slate-400">
+          Demo Tip: Switch between <b>Customer Login</b> and <b>Admin Login</b> above. Guide: DIDDY VEERA CHAKRAM
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 2. SHARED TOP BAR (AFTER LOGIN) ===================== -->
+  <header id="appHeader" class="hidden bg-slate-900 text-white shadow-md sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-bold tracking-tight">Retail Sales &amp; Customer Analytics</h1>
+        <p id="headerSubtitle" class="text-xs text-slate-300">Portal</p>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <span id="userBadge" class="bg-blue-600/30 border border-blue-400/40 text-blue-200 px-3 py-1 rounded-full font-medium"></span>
+        <button onclick="logout()" class="bg-red-500/90 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg font-semibold transition">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== 3. CUSTOMER PORTAL ===================== -->
+  <main id="customerView" class="hidden max-w-7xl mx-auto px-6 py-6 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Welcome to the Store</h2>
+        <p class="text-xs text-slate-500">Browse available products, place orders, and view your order status.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <input id="custSearch" oninput="renderCustomerProducts()" type="text" placeholder="Search products..." class="text-xs px-3 py-2 border border-slate-300 rounded-lg bg-white w-52 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+        <button onclick="toggleCustSection('shop')" id="btnCustShop" class="tab-active px-3.5 py-2 rounded-lg text-xs font-semibold">Shop</button>
+        <button onclick="toggleCustSection('orders')" id="btnCustOrders" class="bg-white border border-slate-300 px-3.5 py-2 rounded-lg text-xs font-semibold">My Orders (<span id="myOrderCount">0</span>)</button>
+      </div>
+    </div>
+
+    <!-- Shop Grid -->
+    <section id="custShopSection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+    <!-- My Orders Table -->
+    <section id="custOrdersSection" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200">
+        <h3 class="text-sm font-semibold">My Order History &amp; Payments</h3>
+      </div>
+      <div class="overflow-x-auto p-4">
+        <table class="min-w-full text-sm text-left">
+          <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+            <tr>
+              <th class="px-4 py-2">Order ID</th>
+              <th class="px-4 py-2">Product</th>
+              <th class="px-4 py-2">Date</th>
+              <th class="px-4 py-2">Amount</th>
+              <th class="px-4 py-2">Order Status</th>
+              <th class="px-4 py-2">Payment</th>
+            </tr>
+          </thead>
+          <tbody id="custOrdersBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 4. ADMIN DASHBOARD ===================== -->
+  <main id="adminView" class="hidden max-w-7xl mx-auto px-6 py-6 space-y-6">
+    <!-- KPIs -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 uppercase">Total Revenue (Paid)</p>
+        <h2 id="kpiRevenue" class="text-2xl font-bold text-slate-900 mt-1">₹0</h2>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 uppercase">Total Customers</p>
+        <h2 id="kpiCustomers" class="text-2xl font-bold text-slate-900 mt-1">0</h2>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 uppercase">Total Orders</p>
+        <h2 id="kpiOrders" class="text-2xl font-bold text-slate-900 mt-1">0</h2>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 uppercase">Low Stock (&lt; 15)</p>
+        <h2 id="kpiLowStock" class="text-2xl font-bold text-amber-600 mt-1">0</h2>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-semibold mb-3">Category-wise Revenue (₹)</h3>
+        <canvas id="categoryChart" height="175"></canvas>
+      </div>
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm font-semibold mb-3">Payment Status Breakdown</h3>
+        <canvas id="paymentChart" height="175"></canvas>
+      </div>
+    </section>
+
+    <!-- Admin Tables & Stock Management -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+        <div class="flex flex-wrap gap-2" id="adminTabs">
+          <button data-tab="products" class="tab-active px-3.5 py-1.5 rounded-lg text-xs font-semibold">Inventory / Stock</button>
+          <button data-tab="salesReport" class="bg-white border border-slate-200 px-3.5 py-1.5 rounded-lg text-xs font-semibold">SalesReport View</button>
+          <button data-tab="customers" class="bg-white border border-slate-200 px-3.5 py-1.5 rounded-lg text-xs font-semibold">Customers</button>
+          <button data-tab="orders" class="bg-white border border-slate-200 px-3.5 py-1.5 rounded-lg text-xs font-semibold">Orders</button>
+          <button data-tab="payments" class="bg-white border border-slate-200 px-3.5 py-1.5 rounded-lg text-xs font-semibold">Payments</button>
+        </div>
+        <input id="adminSearch" oninput="renderAdminTable()" type="text" placeholder="Search table..." class="text-xs px-3 py-1.5 border border-slate-300 rounded-lg w-52 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+      </div>
+      <div class="overflow-x-auto p-4">
+        <table class="min-w-full text-sm text-left border-collapse">
+          <thead id="adminTableHead" class="bg-slate-100 text-slate-600 text-xs uppercase"></thead>
+          <tbody id="adminTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 py-3">
+      Team: Uttam Mahto (25B11DS590) • A. Balaji (25B11DS0063) • K. Abhinav (25B11IT0444) • K. Charan (25B11DS210) | Guide: DIDDY VEERA CHAKRAM
+    </footer>
+  </main>
+
+  <script>
+    // ======= SAMPLE DATABASE (Mirrors retail_sales_analytics.sql) =======
+    const db = {
+      customers: [
+        { CustomerID: 1, CustomerName: "Aarav Sharma", Email: "aarav@example.com", Phone: "9876543210", City: "Visakhapatnam" },
+        { CustomerID: 2, CustomerName: "Priya Nair", Email: "priya@example.com", Phone: "9876543211", City: "Hyderabad" },
+        { CustomerID: 3, CustomerName: "Rohan Verma", Email: "rohan@example.com", Phone: "9876543212", City: "Vijayawada" },
+        { CustomerID: 4, CustomerName: "Sneha Reddy", Email: "sneha@example.com", Phone: "9876543213", City: "Rajahmundry" },
+        { CustomerID: 5, CustomerName: "Kiran Kumar", Email: "kiran@example.com", Phone: "9876543214", City: "Kakinada" },
+        { CustomerID: 6, CustomerName: "Ananya Das", Email: "ananya@example.com", Phone: "9876543215", City: "Ranchi" }
+      ],
+      products: [
+        { ProductID: 101, ProductName: "Wireless Mouse", Category: "Accessories", Price: 799, Stock: 42 },
+        { ProductID: 102, ProductName: "Mechanical Keyboard", Category: "Electronics", Price: 2899, Stock: 12 },
+        { ProductID: 103, ProductName: "USB-C Hub", Category: "Accessories", Price: 1499, Stock: 18 },
+        { ProductID: 104, ProductName: "LED Desk Lamp", Category: "Home & Office", Price: 1199, Stock: 9 },
+        { ProductID: 105, ProductName: "Bluetooth Speaker", Category: "Electronics", Price: 2499, Stock: 25 }
+      ],
+      orders: [
+        { OrderID: 501, CustomerName: "Aarav Sharma", Product: "Wireless Mouse", OrderDate: "2026-11-05", Amount: 1598, Status: "Delivered", Payment: "Paid" },
+        { OrderID: 502, CustomerName: "Priya Nair", Product: "Mechanical Keyboard", OrderDate: "2026-11-12", Amount: 2899, Status: "Delivered", Payment: "Paid" },
+        { OrderID: 503, CustomerName: "Rohan Verma", Product: "USB-C Hub + Speaker", OrderDate: "2026-11-18", Amount: 3998, Status: "Shipped", Payment: "Paid" },
+        { OrderID: 504, CustomerName: "Sneha Reddy", Product: "LED Desk Lamp", OrderDate: "2026-11-24", Amount: 1199, Status: "Processing", Payment: "Pending" },
+        { OrderID: 505, CustomerName: "Kiran Kumar", Product: "Bluetooth Speaker", OrderDate: "2026-12-01", Amount: 2499, Status: "Pending", Payment: "Failed" }
+      ],
+      payments: [
+        { PaymentID: 701, OrderID: 501, Date: "2026-11-05", Amount: 1598, Method: "UPI", Status: "Paid" },
+        { PaymentID: 702, OrderID: 502, Date: "2026-11-12", Amount: 2899, Method: "Credit Card", Status: "Paid" },
+        { PaymentID: 703, OrderID: 503, Date: "2026-11-18", Amount: 3998, Method: "Debit Card", Status: "Paid" },
+        { PaymentID: 704, OrderID: 504, Date: "2026-11-24", Amount: 1199, Method: "Net Banking", Status: "Pending" },
+        { PaymentID: 705, OrderID: 505, Date: "2026-12-01", Amount: 2499, Method: "Cash", Status: "Failed" }
+      ],
+      salesReport: [
+        { OrderID: 501, Customer: "Aarav Sharma", Product: "Wireless Mouse", Category: "Accessories", Qty: 2, Total: 1598, Status: "Delivered", Payment: "Paid" },
+        { OrderID: 502, Customer: "Priya Nair", Product: "Mechanical Keyboard", Category: "Electronics", Qty: 1, Total: 2899, Status: "Delivered", Payment: "Paid" },
+        { OrderID: 503, Customer: "Rohan Verma", Product: "USB-C Hub", Category: "Accessories", Qty: 1, Total: 1499, Status: "Shipped", Payment: "Paid" },
+        { OrderID: 503, Customer: "Rohan Verma", Product: "Bluetooth Speaker", Category: "Electronics", Qty: 1, Total: 2499, Status: "Shipped", Payment: "Paid" },
+        { OrderID: 504, Customer: "Sneha Reddy", Product: "LED Desk Lamp", Category: "Home & Office", Qty: 1, Total: 1199, Status: "Processing", Payment: "Pending" },
+        { OrderID: 505, Customer: "Kiran Kumar", Product: "Bluetooth Speaker", Category: "Electronics", Qty: 1, Total: 2499, Status: "Pending", Payment: "Failed" }
+      ]
+    };
+
+    let selectedRole = "customer";
+    let authMode = "signin";
+    let currentUser = null;
+    let currentAdminTab = "products";
+    let catChart, payChart;
+
+    // ======= AUTH LOGIC =======
+    function setRole(role) {
+      selectedRole = role;
+      const cBtn = document.getElementById("roleCustomerBtn");
+      const aBtn = document.getElementById("roleAdminBtn");
+      const email = document.getElementById("authEmail");
+      if (role === "customer") {
+        cBtn.className = "py-2 rounded-lg text-xs font-semibold bg-white shadow text-blue-700 transition";
+        aBtn.className = "py-2 rounded-lg text-xs font-semibold text-slate-600 transition";
+        email.value = "customer@retail.com";
+      } else {
+        aBtn.className = "py-2 rounded-lg text-xs font-semibold bg-white shadow text-blue-700 transition";
+        cBtn.className = "py-2 rounded-lg text-xs font-semibold text-slate-600 transition";
+        email.value = "admin@retail.com";
+      }
+      updateAuthButton();
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("nameField").classList.toggle("hidden", mode === "signin");
+      document.getElementById("modeSignInBtn").className = mode === "signin" ? "text-blue-600 border-b-2 border-blue-600 pb-1" : "text-slate-500 pb-1";
+      document.getElementById("modeRegisterBtn").className = mode === "register" ? "text-blue-600 border-b-2 border-blue-600 pb-1" : "text-slate-500 pb-1";
+      updateAuthButton();
+    }
+
+    function updateAuthButton() {
+      const label = authMode === "signin" ? "Sign In" : "Register";
+      document.getElementById("authSubmitBtn").textContent = `${label} as ${selectedRole === "admin" ? "Admin" : "Customer"}`;
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const name = document.getElementById("authName").value.trim() || (selectedRole === "admin" ? "Admin (Uttam)" : "Aarav Sharma");
+      const email = document.getElementById("authEmail").value.trim();
+      loginUser(name, email, selectedRole);
+    }
+
+    function handleGoogleSignIn() {
+      const name = selectedRole === "admin" ? "Admin (Google)" : "Google Customer";
+      const email = selectedRole === "admin" ? "admin.google@adityauniv.in" : "customer.google@gmail.com";
+      loginUser(name, email, selectedRole);
+    }
+
+    function loginUser(name, email, role) {
+      currentUser = { name, email, role };
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appHeader").classList.remove("hidden");
+      document.getElementById("userBadge").textContent = `${role.toUpperCase()} • ${name}`;
+      if (role === "customer") {
+        document.getElementById("headerSubtitle").textContent = "Customer Storefront & Order Tracking";
+        document.getElementById("customerView").classList.remove("hidden");
+        document.getElementById("adminView").classList.add("hidden");
+        renderCustomerProducts();
+        renderCustomerOrders();
+      } else {
+        document.getElementById("headerSubtitle").textContent = "Admin Inventory, Sales & Analytics Dashboard";
+        document.getElementById("adminView").classList.remove("hidden");
+        document.getElementById("customerView").classList.add("hidden");
+        updateAdminKPIs();
+        initCharts();
+        renderAdminTable();
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById("authView").classList.remove("hidden");
+      document.getElementById("appHeader").classList.add("hidden");
+      document.getElementById("customerView").classList.add("hidden");
+      document.getElementById("adminView").classList.add("hidden");
+    }
+
+    // ======= CUSTOMER PORTAL =======
+    function toggleCustSection(sec) {
+      document.getElementById("custShopSection").classList.toggle("hidden", sec !== "shop");
+      document.getElementById("custOrdersSection").classList.toggle("hidden", sec !== "orders");
+      document.getElementById("btnCustShop").className = sec === "shop" ? "tab-active px-3.5 py-2 rounded-lg text-xs font-semibold" : "bg-white border border-slate-300 px-3.5 py-2 rounded-lg text-xs font-semibold";
+      document.getElementById("btnCustOrders").className = sec === "orders" ? "tab-active px-3.5 py-2 rounded-lg text-xs font-semibold" : "bg-white border border-slate-300 px-3.5 py-2 rounded-lg text-xs font-semibold";
+    }
+
+    function renderCustomerProducts() {
+      const q = document.getElementById("custSearch").value.toLowerCase();
+      const filtered = db.products.filter(p => p.ProductName.toLowerCase().includes(q) || p.Category.toLowerCase().includes(q));
+      const container = document.getElementById("custShopSection");
+      container.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-blue-600">${p.Category}</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">${p.ProductName}</h3>
+            <p class="text-lg font-bold text-slate-800 mt-2">₹${p.Price.toLocaleString("en-IN")}</p>
+            <p class="text-xs mt-1 ${p.Stock < 15 ? 'text-amber-600 font-medium' : 'text-emerald-600'}">
+              ${p.Stock > 0 ? `${p.Stock} in stock` : 'Out of stock'}
+            </p>
+          </div>
+          <button ${p.Stock <= 0 ? "disabled" : ""} onclick="placeOrder(${p.ProductID})"
+            class="mt-4 w-full py-2 rounded-lg text-xs font-semibold transition ${p.Stock > 0 ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+            ${p.Stock > 0 ? 'Order Now' : 'Out of Stock'}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function placeOrder(productId) {
+      const p = db.products.find(item => item.ProductID === productId);
+      if (!p || p.Stock <= 0) return;
+      p.Stock -= 1;
+      const newOrderId = 500 + db.orders.length + 1;
+      const today = new Date().toISOString().slice(0, 10);
+      db.orders.unshift({
+        OrderID: newOrderId,
+        CustomerName: currentUser.name,
+        Product: p.ProductName,
+        OrderDate: today,
+        Amount: p.Price,
+        Status: "Processing",
+        Payment: "Paid"
+      });
+      db.payments.unshift({
+        PaymentID: 700 + db.payments.length + 1,
+        OrderID: newOrderId,
+        Date: today,
+        Amount: p.Price,
+        Method: "UPI",
+        Status: "Paid"
+      });
+      db.salesReport.unshift({
+        OrderID: newOrderId,
+        Customer: currentUser.name,
+        Product: p.ProductName,
+        Category: p.Category,
+        Qty: 1,
+        Total: p.Price,
+        Status: "Processing",
+        Payment: "Paid"
+      });
+      renderCustomerProducts();
+      renderCustomerOrders();
+      alert(`Order #${newOrderId} placed for ${p.ProductName} (₹${p.Price})!`);
+    }
+
+    function renderCustomerOrders() {
+      const myOrders = db.orders.slice(0, 5);
+      document.getElementById("myOrderCount").textContent = myOrders.length;
+      document.getElementById("custOrdersBody").innerHTML = myOrders.map(o => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-medium">#${o.OrderID}</td>
+          <td class="px-4 py-2.5">${o.Product}</td>
+          <td class="px-4 py-2.5 text-slate-500">${o.OrderDate}</td>
+          <td class="px-4 py-2.5 font-semibold">₹${o.Amount.toLocaleString("en-IN")}</td>
+          <td class="px-4 py-2.5">${badge(o.Status)}</td>
+          <td class="px-4 py-2.5">${badge(o.Payment)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // ======= ADMIN DASHBOARD =======
+    function updateAdminKPIs() {
+      const rev = db.payments.filter(p => p.Status === "Paid").reduce((s, p) => s + p.Amount, 0);
+      document.getElementById("kpiRevenue").textContent = "₹" + rev.toLocaleString("en-IN");
+      document.getElementById("kpiCustomers").textContent = db.customers.length;
+      document.getElementById("kpiOrders").textContent = db.orders.length;
+      document.getElementById("kpiLowStock").textContent = db.products.filter(p => p.Stock < 15).length;
+    }
+
+    function initCharts() {
+      if (catChart) catChart.destroy();
+      if (payChart) payChart.destroy();
+
+      catChart = new Chart(document.getElementById("categoryChart"), {
+        type: "bar",
+        data: {
+          labels: ["Electronics", "Accessories", "Home & Office"],
+          datasets: [{
+            data: [
+              db.salesReport.filter(r => r.Category === "Electronics").reduce((s, r) => s + r.Total, 0),
+              db.salesReport.filter(r => r.Category === "Accessories").reduce((s, r) => s + r.Total, 0),
+              db.salesReport.filter(r => r.Category === "Home & Office").reduce((s, r) => s + r.Total, 0)
+            ],
+            backgroundColor: ["#2563eb", "#0ea5e9", "#f59e0b"],
+            borderRadius: 6
+          }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      payChart = new Chart(document.getElementById("paymentChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["Paid", "Pending", "Failed"],
+          datasets: [{
+            data: [
+              db.payments.filter(p => p.Status === "Paid").length,
+              db.payments.filter(p => p.Status === "Pending").length,
+              db.payments.filter(p => p.Status === "Failed").length
+            ],
+            backgroundColor: ["#10b981", "#f59e0b", "#ef4444"]
+          }]
+        },
+        options: { plugins: { legend: { position: "bottom" } } }
+      });
+    }
+
+    function adjustStock(productId, delta) {
+      const p = db.products.find(x => x.ProductID === productId);
+      if (!p) return;
+      p.Stock = Math.max(0, p.Stock + delta);
+      updateAdminKPIs();
+      renderAdminTable();
+    }
+
+    function badge(val) {
+      if (["Paid", "Delivered"].includes(val)) return `<span class="px-2 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-700 font-medium">${val}</span>`;
+      if (["Pending", "Processing", "Shipped"].includes(val)) return `<span class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-700 font-medium">${val}</span>`;
+      if (["Failed", "Cancelled"].includes(val)) return `<span class="px-2 py-0.5 text-xs rounded-full bg-red-100 text-red-700 font-medium">${val}</span>`;
+      return val;
+    }
+
+    function renderAdminTable() {
+      const q = document.getElementById("adminSearch").value.toLowerCase();
+      const rows = db[currentAdminTab].filter(r => Object.values(r).some(v => String(v).toLowerCase().includes(q)));
+      const head = document.getElementById("adminTableHead");
+      const body = document.getElementById("adminTableBody");
+
+      if (!rows.length) {
+        body.innerHTML = `<tr><td class="px-4 py-6 text-center text-slate-400">No records found.</td></tr>`;
+        return;
+      }
+
+      if (currentAdminTab === "products") {
+        head.innerHTML = `<tr><th class="px-4 py-2">ID</th><th class="px-4 py-2">Product</th><th class="px-4 py-2">Category</th><th class="px-4 py-2">Price</th><th class="px-4 py-2">Stock</th><th class="px-4 py-2">Manage Stock</th></tr>`;
+        body.innerHTML = rows.map(p => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5">${p.ProductID}</td>
+            <td class="px-4 py-2.5 font-medium">${p.ProductName}</td>
+            <td class="px-4 py-2.5">${p.Category}</td>
+            <td class="px-4 py-2.5">₹${p.Price.toLocaleString("en-IN")}</td>
+            <td class="px-4 py-2.5 font-bold ${p.Stock < 15 ? 'text-amber-600' : 'text-emerald-700'}">${p.Stock}</td>
+            <td class="px-4 py-2.5 space-x-1">
+              <button onclick="adjustStock(${p.ProductID}, -1)" class="px-2 py-0.5 text-xs bg-slate-200 hover:bg-slate-300 rounded font-bold">-1</button>
+              <button onclick="adjustStock(${p.ProductID}, 5)" class="px-2 py-0.5 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded font-bold">+5 Restock</button>
+            </td>
+          </tr>
+        `).join("");
+        return;
+      }
+
+      const cols = Object.keys(rows[0]);
+      head.innerHTML = `<tr>${cols.map(c => `<th class="px-4 py-2">${c}</th>`).join("")}</tr>`;
+      body.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50">
+          ${cols.map(c => `<td class="px-4 py-2.5 whitespace-nowrap">${["Status", "Payment"].includes(c) ? badge(r[c]) : r[c]}</td>`).join("")}
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll("#adminTabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#adminTabs button").forEach(b => b.className = "bg-white border border-slate-200 px-3.5 py-1.5 rounded-lg text-xs font-semibold");
+        btn.className = "tab-active px-3.5 py-1.5 rounded-lg text-xs font-semibold";
+        currentAdminTab = btn.dataset.tab;
+        renderAdminTable();
+      });
+    });
+  </script>
+</body>
+</html>

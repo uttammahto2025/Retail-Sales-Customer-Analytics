@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retail Sales &amp; Customer Analytics — DBMS Cornerstone Project</title>
+<style>
+@page { size: A4; margin: 0.72in 0.78in; }
+body { font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.22; color: #111; }
+h1, h2, h3 { font-family: "Times New Roman", Times, serif; }
+h1 { font-size: 17pt; text-align: center; margin: 0 0 16pt; }
+h2 { font-size: 14pt; margin: 0 0 10pt; }
+h3 { font-size: 12pt; margin: 10pt 0 5pt; }
+p { margin: 0 0 7pt; text-align: justify; }
+ul, ol { margin: 3pt 0 8pt 24pt; }
+li { margin-bottom: 3pt; }
+table { border-collapse: collapse; width: 100%; margin: 7pt 0 10pt; }
+th, td { border: 1px solid #444; padding: 4pt 5pt; vertical-align: top; text-align: left; }
+th { background: #e9edf2; }
+pre, code { font-family: Consolas, "Courier New", monospace; font-size: 8.5pt; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #999; padding: 7pt; }
+.page { page-break-after: always; break-after: page; }
+.cover { display: flex; min-height: 9in; flex-direction: column; justify-content: center; text-align: center; }
+.cover p { text-align: center; }
+.center { text-align: center; }
+.small { font-size: 9.5pt; }
+.note { border-left: 3px solid #555; padding-left: 8pt; }
+.diagram { font-family: Consolas, "Courier New", monospace; white-space: pre-wrap; font-size: 9pt; }
+.placeholder { border: 1px dashed #555; padding: 12pt; margin: 8pt 0; text-align: center; }
+a { color: #111; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+<p><b>ADITYA UNIVERSITY, SURAMPALEM</b></p>
+<p><b>SCHOOL OF COMPUTING</b><br>Department of Data Science</p>
+<p style="margin-top:42pt"><b>B.Tech – Data Science</b><br>Database Management System<br>Cornerstone Project</p>
+<h1 style="margin-top:34pt">RETAIL SALES &amp; CUSTOMER ANALYTICS</h1>
+<p><b>Project Documentation</b><br>Review-2 Design and Executable MySQL Implementation</p>
+<p style="margin-top:28pt"><b>Project Guide</b><br>DIDDY VEERA CHAKRAM</p>
+<p style="margin-top:24pt"><b>Submitted by</b></p>
+<p>Uttam Mahto — 25B11DS590<br>A. Balaji — 25B11DS0063<br>K. Abhinav — 25B11IT0444<br>K. Charan — 25B11DS210</p>
+<p style="margin-top:34pt">School of Computing<br>Aditya University, Surampalem</p>
+</section>
+
+<section class="page">
+<h2>1. Certificate</h2>
+<p class="center"><b>ADITYA UNIVERSITY, SURAMPALEM</b><br><b>SCHOOL OF COMPUTING</b><br>Department of Data Science</p>
+<h1>CERTIFICATE</h1>
+<p>This is to certify that the project entitled <b>“Retail Sales &amp; Customer Analytics”</b> is submitted by the following students of B.Tech – Data Science, Department of Data Science, School of Computing, Aditya University, Surampalem, in partial fulfillment of the requirements for the Database Management System (DBMS) Cornerstone Project.</p>
+<table><thead><tr><th>S. No.</th><th>Student name</th><th>Roll number</th></tr></thead><tbody>
+<tr><td>1</td><td>Uttam Mahto</td><td>25B11DS590</td></tr>
+<tr><td>2</td><td>A. Balaji</td><td>25B11DS0063</td></tr>
+<tr><td>3</td><td>K. Abhinav</td><td>25B11IT0444</td></tr>
+<tr><td>4</td><td>K. Charan</td><td>25B11DS210</td></tr>
+</tbody></table>
+<p>The project work has been carried out under the guidance of <b>DIDDY VEERA CHAKRAM</b>. This certificate records the project identity and team information supplied for this submission. No Head of Department name or designation has been inserted because no official HOD details were provided.</p>
+<p style="margin-top:34pt">Place: Aditya University, Surampalem<br>Date: ____________________</p>
+<table style="margin-top:36pt"><tr><td style="height:52pt">Project Guide<br>DIDDY VEERA CHAKRAM<br>Signature: ____________________</td><td>Head of the Department<br>Name/designation: Not provided<br>Signature: ____________________</td></tr></table>
+</section>
+
+<section class="page">
+<h2>2. Declaration</h2>
+<h1>DECLARATION</h1>
+<p>We, the undersigned students of B.Tech – Data Science, Department of Data Science, School of Computing, Aditya University, Surampalem, declare that the project entitled <b>“Retail Sales &amp; Customer Analytics”</b> is submitted as our DBMS Cornerstone Project. The work presented here describes a Review-2 conceptual database design and a separately identified, smaller executable MySQL implementation.</p>
+<p>We have identified the source and status of sample values used in this document. The Review-2 presentation design is reported with the supplied sample record counts. The accompanying MySQL script contains a separate, compact, illustrative seed dataset. Its sample records are for demonstrating SQL operations and are not represented as the Review-2 dataset or as actual customer transactions.</p>
+<p>We further declare that the project identity and team details shown below are the details provided for this submission. No information from unrelated projects is included in the schema or dataset.</p>
+<table><thead><tr><th>Student name</th><th>Roll number</th><th>Signature</th></tr></thead><tbody>
+<tr><td>Uttam Mahto</td><td>25B11DS590</td><td style="height:27pt"></td></tr>
+<tr><td>A. Balaji</td><td>25B11DS0063</td><td></td></tr>
+<tr><td>K. Abhinav</td><td>25B11IT0444</td><td></td></tr>
+<tr><td>K. Charan</td><td>25B11DS210</td><td></td></tr>
+</tbody></table>
+<p>Place: Aditya University, Surampalem<br>Date: ____________________</p>
+</section>
+
+<section class="page">
+<h2>3. Acknowledgement</h2>
+<p>We express our sincere gratitude to our project guide, <b>DIDDY VEERA CHAKRAM</b>, for guidance and support during the preparation of this DBMS Cornerstone Project. The feedback on the Review-1 entity–relationship diagram, especially the need to show all six entities, their attributes and data types, key markings, and relationship cardinalities clearly, informed the design presentation in this document.</p>
+<p>We thank the Head of the Department, the faculty members of the Department of Data Science, the School of Computing, and the university management of Aditya University for providing the academic environment in which this work could be completed. We also acknowledge the assistance of the laboratory technicians and support staff.</p>
+<p>The project is limited to the retail sales and customer analytics subject described here. The diagrams, SQL objects, and sample data in this submission are independently identified as either Review-2 conceptual design material or executable MySQL demonstration material. We are thankful to everyone who supported the preparation, review, and presentation of this work.</p>
+<p style="margin-top:25pt">The Project Team<br>Uttam Mahto · A. Balaji · K. Abhinav · K. Charan</p>
+</section>
+
+<section class="page">
+<h2>4. Table of Contents</h2>
+<ol>
+<li>Certificate</li><li>Declaration</li><li>Acknowledgement</li><li>Table of Contents</li>
+<li>Abstract</li><li>Acronyms</li>
+<li>Introduction — 1.1 Brief Information; 1.2 Motivation &amp; Contribution; 1.3 Objectives; 1.4 Scope</li>
+<li>System Analysis — 2.1 Existing System; 2.2 Proposed System; 2.3 Functional Requirements; 2.4 Non-Functional Requirements; 2.5 Requirements Specification</li>
+<li>Database Design — 3.1 Major Entities; 3.2 ER Model; 3.3 Relationships</li>
+<li>ER Diagram</li><li>Relational Schema</li><li>Table Design</li><li>Normalization</li>
+<li>SQL Implementation — complete executable script</li>
+<li>SQL Queries and Screenshots — expected outputs and screenshot placeholders</li>
+<li>Conclusion</li><li>Future Enhancements</li><li>References</li>
+</ol>
+<p><b>Reading note.</b> This report intentionally preserves two levels of detail. “Review-2 PPT design” means the six-entity conceptual design and sample counts in the presentation specification. “Executable MySQL implementation” means the smaller six-table schema and exact column names used in <i>retail_sales_analytics.sql</i>. Counts, attributes, and SQL statements must not be interchanged between these two levels.</p>
+<p><b>Pagination note.</b> This file is formatted for A4 printing with Times New Roman, 11-point body text. Page breaks follow the major report sections; exact page count may vary with the word processor, printer, and page settings.</p>
+</section>
+
+<section class="page">
+<h2>5. Abstract</h2>
+<p>Retail operations produce connected information about customers, product categories, products, orders, line items, and payments. When these records are kept in disconnected files or repeated across reports, it becomes harder to preserve consistency, trace an order to its products, and calculate useful summaries. This project applies relational database concepts to organize these records and demonstrate SQL-based sales analysis.</p>
+<p>The Review-2 PPT design models six entities: Customer, Category, Product, Orders, Order_Item, and Payment. It specifies primary and foreign keys, data types, validation constraints, and relationship cardinalities. The design resolves the many-to-many relationship between Orders and Products through Order_Item. The Review-2 sample counts are 15 customers, 6 categories, 20 products, 30 orders, 64 order items, and 30 payments. The design describes analyses such as total and monthly sales, top-selling products, category sales, customer purchase patterns, order/payment status, and low stock.</p>
+<p>Separately, the executable MySQL script creates the database <code>RetailSalesAnalytics</code> and the same six table names with a deliberately smaller set of columns. Its initial illustrative data counts are 5 customers, 3 categories, 5 products, 5 orders, 6 order items, and 5 payments. The script demonstrates table creation, inserts, retrieval, CRUD, joins, aggregates, filters, grouping, a <code>SalesReport</code> view, transactions, and schema/count checks. A temporary CRUD row is removed, a committed transaction row is cleaned up, and a rollback test leaves no persistent row. One additional customer is then included, so the final customer count is six.</p>
+<p>The report explains requirements, relationships, relational mapping, table design, and normalization for both clearly labeled versions. The SQL metrics are calculated from order-item quantities multiplied by their stored unit prices; cancelled orders are excluded from sales measures. The supplied SQL seed data is illustrative and does not claim to reproduce the larger PPT sample dataset.</p>
+</section>
+
+<section class="page">
+<h2>6. Acronyms</h2>
+<table><thead><tr><th>Acronym</th><th>Expansion</th><th>Meaning in this project</th></tr></thead><tbody>
+<tr><td>DBMS</td><td>Database Management System</td><td>Software used to define, store, query, and manage relational data; MySQL is the selected engine.</td></tr>
+<tr><td>ER</td><td>Entity–Relationship</td><td>A conceptual model showing entities, attributes, and relationships.</td></tr>
+<tr><td>SQL</td><td>Structured Query Language</td><td>Language used for schema definition, data manipulation, and retrieval.</td></tr>
+<tr><td>DDL</td><td>Data Definition Language</td><td>Statements such as CREATE TABLE used to define database structures.</td></tr>
+<tr><td>DML</td><td>Data Manipulation Language</td><td>Statements such as INSERT, UPDATE, and DELETE used to change rows.</td></tr>
+<tr><td>DQL</td><td>Data Query Language</td><td>SELECT statements used to retrieve and analyze rows.</td></tr>
+<tr><td>PK</td><td>Primary Key</td><td>Column or column set that uniquely identifies a row in its table.</td></tr>
+<tr><td>FK</td><td>Foreign Key</td><td>Column or column set referencing a key in another table.</td></tr>
+<tr><td>CRUD</td><td>Create, Read, Update, Delete</td><td>Four basic data operations demonstrated in the executable script.</td></tr>
+<tr><td>1NF</td><td>First Normal Form</td><td>Rows have atomic values and no repeating groups.</td></tr>
+<tr><td>2NF</td><td>Second Normal Form</td><td>1NF plus no non-key attribute depends on only part of a candidate key.</td></tr>
+<tr><td>3NF</td><td>Third Normal Form</td><td>2NF plus no non-key attribute depends transitively on a candidate key.</td></tr>
+</tbody></table>
+<p>Keys and normal forms are discussed at the logical-design level as well as against the concrete SQL definitions. The Review-2 PPT attributes are not silently substituted for the actual executable column names.</p>
+</section>
+
+<section class="page">
+<h2>7. Introduction</h2>
+<h3>1.1 Brief Information</h3>
+<p>Retail Sales &amp; Customer Analytics is a DBMS course project for B.Tech – Data Science at Aditya University, Surampalem. It demonstrates how a relational model can represent the basic sales lifecycle: a customer places an order; an order is made up of one or more product lines; each product belongs to a category; and an order may have a payment record. The selected engine for the runnable implementation is MySQL.</p>
+<p>The project has two artifacts with different scope. The Review-2 PPT design is a richer conceptual specification with business attributes such as address, registration date, order total, discount, stock quantity, units, and payment status. The executable MySQL script is intentionally smaller: it retains six related tables but uses the exact compact column set specified for the actual code. The compact script is for executable demonstration; it is not the full implementation of every attribute on the PPT diagram.</p>
+<h3>1.2 Motivation &amp; Contribution</h3>
+<p>The motivation is to show a disciplined alternative to keeping customer and sales information as unrelated records. A relational schema gives each business object an identifiable row, defines valid references between tables, and supports joined reporting. The contribution of this coursework is an explicit ER model, a relational mapping, a normalization discussion, and a reproducible MySQL script that demonstrates the SQL operations required for the project.</p>
+<p>The documentation also addresses the feedback from Review-1 by presenting all six PPT entities, their attributes and data types, PK/FK indicators, and cardinalities. It distinguishes stated facts from demonstration choices: the counts are reported from the given project specification, while the compact SQL sample rows are clearly marked illustrative.</p>
+</section>
+
+<section class="page">
+<h2>7. Introduction (continued)</h2>
+<h3>1.3 Objectives</h3>
+<ol>
+<li>Model the retail domain using Customer, Category, Product, Orders, Order_Item, and Payment.</li>
+<li>Identify candidate identifiers, primary keys, foreign keys, uniqueness requirements, and validation rules.</li>
+<li>Represent one-to-many and one-to-one relationships and resolve Orders–Products many-to-many with Order_Item.</li>
+<li>Map the entities into relational tables and explain 1NF, 2NF, and 3NF using the stated attributes.</li>
+<li>Provide a runnable MySQL script with the required schema creation, seed data, CRUD, joins, analytics, view, transactions, and verification statements.</li>
+<li>Demonstrate sales analysis with SUM, COUNT and GROUP BY, MAX, HAVING, and WHERE.</li>
+<li>Make the difference between the PPT design metrics and executable-script seed counts visible in the report and presentation.</li>
+</ol>
+<h3>1.4 Scope</h3>
+<p><b>In scope:</b> customer and product master data; categories; order headers; order lines; one payment record per order in the conceptual model; referential integrity; elementary sales summaries; and SQL demonstrations in MySQL. The PPT sample metrics and its broader analytics list describe the intended design. The executable script demonstrates its own smaller dataset and computes item-level sales from <code>Quantity × UnitPrice</code>.</p>
+<p><b>Out of scope:</b> a live storefront, user accounts, authentication, payment-gateway integration, tax computation, shipping integrations, concurrency/load benchmarks, a web dashboard, real customer records, and production deployment. These features are not claimed as implemented. The compact executable table set does not include some PPT design attributes (for example address, registration date, total order amount, item discount, and product unit); these remain part of the design specification only.</p>
+<p>All monetary values in the illustrative SQL data are represented as DECIMAL values. Currency semantics and tax treatment were not specified, so no currency symbol, tax rule, or financial accounting claim is added.</p>
+</section>
+
+<section class="page">
+<h2>8. System Analysis</h2>
+<h3>2.1 Existing System</h3>
+<p>The project brief does not document a deployed legacy application or a measured organization-wide process. Therefore, this section treats the “existing system” as the generic manual or file-based approach that motivates the database exercise, not as a verified description of Aditya University or a specific retailer. In that generic approach, customer, product, order, and payment facts may be recorded separately, and summaries may need to be assembled manually.</p>
+<p>Potential weaknesses of unstructured or duplicated records include repeated customer details, inconsistent product/category labels, difficulty linking an order to multiple purchased products, and increased effort to compare payment status with order status. These are design risks that a relational model can address; the report does not claim that any named business currently experiences them.</p>
+<h3>2.2 Proposed System</h3>
+<p>The proposed design stores each kind of fact in a related table and connects records with keys. Customer holds customer-level data; Category classifies Product; Orders records the order header; Order_Item stores each product/quantity/price combination in an order; and Payment records payment data. Constraints reject invalid identifiers or values where defined.</p>
+<p>The conceptual diagram describes the fuller Review-2 design, while the accompanying script creates a smaller executable version. In both, Order_Item acts as the associative entity between Orders and Product. The SQL implementation uses joins and aggregation to build summaries rather than duplicating names or product details in each order header.</p>
+</section>
+
+<section class="page">
+<h2>8. System Analysis (continued)</h2>
+<h3>2.3 Functional Requirements</h3>
+<table><thead><tr><th>ID</th><th>Requirement</th><th>Evidence in this project</th></tr></thead><tbody>
+<tr><td>FR-01</td><td>Create/select the project database and define the six tables.</td><td>CREATE DATABASE, USE, and CREATE TABLE statements.</td></tr>
+<tr><td>FR-02</td><td>Store customer and category records with unique identifiers.</td><td>Customer and Category keys; illustrative initial rows.</td></tr>
+<tr><td>FR-03</td><td>Associate each product with its category.</td><td>Product.CategoryID foreign key.</td></tr>
+<tr><td>FR-04</td><td>Associate orders with customers.</td><td>Orders.CustomerID foreign key.</td></tr>
+<tr><td>FR-05</td><td>Store one or more product lines per order.</td><td>Order_Item references Orders and Product.</td></tr>
+<tr><td>FR-06</td><td>Record a payment and constrain its order association.</td><td>Payment.OrderID is unique and references Orders.</td></tr>
+<tr><td>FR-07</td><td>Support CRUD and filtered retrieval.</td><td>Temporary customer create/read/update/delete and SELECT filters.</td></tr>
+<tr><td>FR-08</td><td>Join related data for reports.</td><td>Customer/order, order/item/product, product/category, and payment joins.</td></tr>
+<tr><td>FR-09</td><td>Calculate sales and grouped measures.</td><td>SUM, COUNT with GROUP BY, MAX, HAVING, and WHERE queries.</td></tr>
+<tr><td>FR-10</td><td>Provide an order-level sales view.</td><td>CREATE OR REPLACE VIEW SalesReport.</td></tr>
+<tr><td>FR-11</td><td>Demonstrate transaction completion and reversal.</td><td>START TRANSACTION, COMMIT, DELETE cleanup, and ROLLBACK.</td></tr>
+<tr><td>FR-12</td><td>Inspect schema and confirm row counts.</td><td>SHOW TABLES, DESCRIBE, and count queries.</td></tr>
+</tbody></table>
+<p>FR-06 enforces a maximum of one Payment row per order. It does not force every order to have a payment record: the foreign key is on Payment and no deferred reverse constraint is defined. The conceptual cardinality label 1:1 expresses the intended model; mandatory payment participation is not asserted by the executable schema.</p>
+</section>
+
+<section class="page">
+<h2>8. System Analysis (continued)</h2>
+<h3>2.4 Non-Functional Requirements</h3>
+<ul>
+<li><b>Integrity:</b> primary and foreign keys maintain identity and valid references; CHECK and ENUM constraints restrict selected values.</li>
+<li><b>Consistency:</b> each business fact is placed in its corresponding relation, and report values are derived by joins/aggregates.</li>
+<li><b>Maintainability:</b> table/column names and data types are explicit; the six-entity conceptual design is documented separately from the compact script.</li>
+<li><b>Portability:</b> SQL targets MySQL 8.0.16 or later; ENUM, CHECK enforcement, <code>VALUES()</code> upsert syntax, and date formatting are MySQL-specific or version-sensitive and are not claimed to be portable unchanged to all DBMSs.</li>
+<li><b>Usability for evaluation:</b> statements run in a clear sequence, and queries return visible intermediate and final results.</li>
+<li><b>Privacy:</b> script records are synthetic examples using reserved <code>.test</code> email addresses and placeholder phone values. No real personal data is represented.</li>
+</ul>
+<h3>2.5 Requirements Specification</h3>
+<p><b>Platform:</b> MySQL, with a client capable of executing a multi-statement SQL file. <b>Database:</b> <code>RetailSalesAnalytics</code>. <b>Core data:</b> six tables with the exact executable columns listed in the SQL Implementation section. <b>Initial data:</b> 5 customers, 3 categories, 5 products, 5 orders, 6 order items, and 5 payments. After test-row cleanup and insertion of one additional customer, the expected final counts are 6, 3, 5, 5, 6, and 5, respectively.</p>
+<p>Sales measures in this script are calculated as <code>SUM(Quantity * UnitPrice)</code> over non-cancelled order lines. Because the compact schema has no discount field or stored order total, these measures do not apply discounts and are not represented as reproducing the PPT’s larger sample dashboard. Actual query results are deterministic for the supplied seed rows.</p>
+</section>
+
+<section class="page">
+<h2>9. Database Design</h2>
+<h3>3.1 Major Entities</h3>
+<table><thead><tr><th>Entity</th><th>Purpose in the conceptual model</th><th>Executable counterpart</th></tr></thead><tbody>
+<tr><td>Customer</td><td>Customer identity and contact/registration details.</td><td>Customer(CustomerID, CustomerName, Email, Phone, City)</td></tr>
+<tr><td>Category</td><td>Product classification.</td><td>Category(CategoryID, CategoryName)</td></tr>
+<tr><td>Product</td><td>Sellable item, category reference, price, and stock.</td><td>Product(ProductID, ProductName, CategoryID, Price, Stock)</td></tr>
+<tr><td>Orders</td><td>Order header for a customer, date, total, and status.</td><td>Orders(OrderID, CustomerID, OrderDate, Status)</td></tr>
+<tr><td>Order_Item</td><td>Associative entity and order-line facts.</td><td>Order_Item(OrderItemID, OrderID, ProductID, Quantity, UnitPrice)</td></tr>
+<tr><td>Payment</td><td>Payment details for an order.</td><td>Payment(PaymentID, OrderID, PaymentDate, Amount, PaymentMethod, PaymentStatus)</td></tr>
+</tbody></table>
+<p>The conceptual version includes more attributes than its executable counterpart. These are alternatives at different levels of scope, not omitted-by-accident columns that may be assumed present in the SQL tables. The exact attribute inventories are listed in the next two sections and in the relational mapping.</p>
+<h3>3.2 ER Model</h3>
+<p>Each entity has a key. Customer, Category, Product, Orders, Order_Item, and Payment each has a primary key. Foreign keys express the parent–child associations: Product references Category; Orders references Customer; Order_Item references both Orders and Product; Payment references Orders. In the conceptual design, Payment.Order_ID is also unique, producing the stated one-to-one relationship at the key level.</p>
+<p>The model separates order-level facts from line-level facts. Order_Date and Order_Status belong to the order header; Quantity and Unit_Price belong to a specific product line within an order. This separation allows one order to contain several products and one product to occur in lines belonging to different orders.</p>
+</section>
+
+<section class="page">
+<h2>9. Database Design (continued)</h2>
+<h3>Review-2 PPT attribute inventory — Customer and Category</h3>
+<table><thead><tr><th>Entity</th><th>Attribute</th><th>Type / constraint from PPT design</th></tr></thead><tbody>
+<tr><td>Customer</td><td>Customer_ID</td><td>INT, PK, AUTO_INCREMENT</td></tr>
+<tr><td>Customer</td><td>Customer_Name</td><td>VARCHAR(100), NOT NULL</td></tr>
+<tr><td>Customer</td><td>Email</td><td>VARCHAR(120), UNIQUE, NOT NULL</td></tr>
+<tr><td>Customer</td><td>Phone</td><td>VARCHAR(20), NOT NULL</td></tr>
+<tr><td>Customer</td><td>Address</td><td>VARCHAR(255)</td></tr>
+<tr><td>Customer</td><td>Registration_Date</td><td>DATE, NOT NULL</td></tr>
+<tr><td>Category</td><td>Category_ID</td><td>INT, PK, AUTO_INCREMENT</td></tr>
+<tr><td>Category</td><td>Category_Name</td><td>VARCHAR(80), UNIQUE, NOT NULL</td></tr>
+<tr><td>Category</td><td>Description</td><td>TEXT</td></tr>
+</tbody></table>
+<p>In the compact executable SQL, Customer has the columns CustomerID, CustomerName, Email, Phone, and City; Category has CategoryID and CategoryName. The identifiers use the exact camel-case names in the supplied executable specification. They are not aliases for the underscore-separated PPT attributes.</p>
+<h3>Review-2 PPT attribute inventory — Product and Orders</h3>
+<table><thead><tr><th>Entity</th><th>Attributes and constraints from PPT design</th></tr></thead><tbody>
+<tr><td>Product</td><td>Product_ID INT PK AUTO_INCREMENT; Product_Name VARCHAR(120) NOT NULL; Category_ID INT FK; Price DECIMAL(10,2) CHECK(Price &gt; 0); Stock_Quantity INT DEFAULT 0 CHECK(Stock_Quantity &gt;= 0); Unit VARCHAR(20).</td></tr>
+<tr><td>Orders</td><td>Order_ID INT PK AUTO_INCREMENT; Customer_ID INT FK NOT NULL; Order_Date DATE NOT NULL; Total_Amount DECIMAL(10,2) DEFAULT 0 CHECK(Total_Amount &gt;= 0); Order_Status ENUM('Pending','Processing','Shipped','Delivered','Cancelled').</td></tr>
+</tbody></table>
+<p>In executable MySQL, Product is ProductID, ProductName, CategoryID, Price, Stock; Orders is OrderID, CustomerID, OrderDate, Status. The script includes price/stock checks, a required category reference, required order customer/date, and the stated five-value order status ENUM, but it does not store a Total_Amount column.</p>
+</section>
+
+<section class="page">
+<h2>9. Database Design (continued)</h2>
+<h3>Review-2 PPT attribute inventory — Order_Item and Payment</h3>
+<table><thead><tr><th>Entity</th><th>Attributes and constraints from PPT design</th></tr></thead><tbody>
+<tr><td>Order_Item</td><td>Order_Item_ID INT PK AUTO_INCREMENT; Order_ID INT FK; Product_ID INT FK; Quantity INT CHECK(Quantity &gt; 0); Unit_Price DECIMAL(10,2); Discount DECIMAL(10,2) DEFAULT 0.</td></tr>
+<tr><td>Payment</td><td>Payment_ID INT PK AUTO_INCREMENT; Order_ID INT FK, UNIQUE; Payment_Date DATE; Payment_Method ENUM('Cash','UPI','Credit Card','Debit Card','Net Banking'); Payment_Status ENUM('Pending','Paid','Failed','Refunded'); Amount DECIMAL(10,2).</td></tr>
+</tbody></table>
+<p>In the executable script, Order_Item uses OrderItemID, OrderID, ProductID, Quantity, UnitPrice; Payment uses PaymentID, OrderID, PaymentDate, Amount, PaymentMethod, PaymentStatus. The script preserves a unique Payment.OrderID and foreign keys but omits the PPT’s Discount field and the conceptual Order_Item data types are mapped to MySQL DECIMAL/INT as needed.</p>
+<h3>3.3 Relationships</h3>
+<table><thead><tr><th>Relationship</th><th>Cardinality</th><th>Interpretation</th><th>Implementation point</th></tr></thead><tbody>
+<tr><td>Customer → Orders</td><td>1:M</td><td>One customer can place many orders; each order references one customer.</td><td>Orders.Customer_ID / CustomerID FK</td></tr>
+<tr><td>Category → Product</td><td>1:M</td><td>One category groups many products; each product references a category.</td><td>Product.Category_ID / CategoryID FK</td></tr>
+<tr><td>Orders → Order_Item</td><td>1:M</td><td>An order may have multiple product lines.</td><td>Order_Item.Order_ID / OrderID FK</td></tr>
+<tr><td>Product → Order_Item</td><td>1:M</td><td>A product may appear on multiple order lines.</td><td>Order_Item.Product_ID / ProductID FK</td></tr>
+<tr><td>Orders → Payment</td><td>1:1 (conceptual)</td><td>The model intends one payment per order.</td><td>Unique Payment.Order_ID / OrderID FK</td></tr>
+<tr><td>Orders ↔ Products</td><td>M:N</td><td>An order can contain products and a product can occur across orders.</td><td>Resolved through Order_Item</td></tr>
+</tbody></table>
+</section>
+
+<section class="page">
+<h2>10. ER Diagram</h2>
+<p>The diagram below shows the Review-2 PPT conceptual design. All six entities, the stated attributes and data types, PK/FK markings, and the required cardinalities are visible in text form. This diagram is not a literal rendering of the smaller executable table definitions.</p>
+<div class="diagram">CUSTOMER                                      ORDERS
+-------------------------------             ----------------------------------------
+PK Customer_ID : INT                        PK Order_ID : INT
+   Customer_Name : VARCHAR(100)              FK Customer_ID : INT
+   Email : VARCHAR(120)                      Order_Date : DATE
+   Phone : VARCHAR(20)                       Total_Amount : DECIMAL(10,2)
+   Address : VARCHAR(255)                    Order_Status : ENUM(...)
+   Registration_Date : DATE
+
+CUSTOMER (1) -------- places -------- (M) ORDERS (1) ---- contains ---- (M) ORDER_ITEM
+                                                   |
+                                                   | (1) settled by (1)
+                                                   v
+                                                PAYMENT
+
+CATEGORY                                       ORDER_ITEM
+------------------------------                ------------------------------------------
+PK Category_ID : INT                          PK Order_Item_ID : INT
+   Category_Name : VARCHAR(80)                FK Order_ID : INT
+   Description : TEXT                         FK Product_ID : INT
+                                               Quantity : INT
+CATEGORY (1) ------ groups ------ (M) PRODUCT   Unit_Price : DECIMAL(10,2)
+                                               Discount : DECIMAL(10,2)
+PRODUCT
+-------------------------------------------
+PK Product_ID : INT
+   Product_Name : VARCHAR(120)
+FK Category_ID : INT
+   Price : DECIMAL(10,2)
+   Stock_Quantity : INT
+   Unit : VARCHAR(20)
+
+PRODUCT (1) -------- refers to -------- (M) ORDER_ITEM
+
+ORDERS (M) ---------------- through ORDER_ITEM ---------------- (N) PRODUCT
+                         Orders ↔ Products is M:N</div>
+<p><b>Key:</b> PK = primary key; FK = foreign key; 1 = one; M/N = many. Each of the two one-to-many lines into Order_Item is necessary to express the associative entity. The 1:1 Orders–Payment line represents the specified conceptual relationship.</p>
+<p class="note"><b>Participation note.</b> A unique foreign key from Payment to Orders prevents more than one payment row for an order. The executable definition does not require each order to have a matching payment row; therefore it enforces “at most one” on the payment side, not mandatory total participation on both sides.</p>
+</section>
+
+<section class="page">
+<h2>11. Relational Schema</h2>
+<h3>Review-2 PPT design schema</h3>
+<p>Notation: underlined key names are PKs; <code>FK →</code> indicates a foreign-key reference; UQ indicates unique.</p>
+<ul>
+<li><b>Customer</b>(<u>Customer_ID</u>, Customer_Name, Email [UQ], Phone, Address, Registration_Date)</li>
+<li><b>Category</b>(<u>Category_ID</u>, Category_Name [UQ], Description)</li>
+<li><b>Product</b>(<u>Product_ID</u>, Product_Name, Category_ID [FK → Category.Category_ID], Price, Stock_Quantity, Unit)</li>
+<li><b>Orders</b>(<u>Order_ID</u>, Customer_ID [FK → Customer.Customer_ID], Order_Date, Total_Amount, Order_Status)</li>
+<li><b>Order_Item</b>(<u>Order_Item_ID</u>, Order_ID [FK → Orders.Order_ID], Product_ID [FK → Product.Product_ID], Quantity, Unit_Price, Discount)</li>
+<li><b>Payment</b>(<u>Payment_ID</u>, Order_ID [FK → Orders.Order_ID, UQ], Payment_Date, Payment_Method, Payment_Status, Amount)</li>
+</ul>
+<h3>Executable MySQL schema</h3>
+<ul>
+<li><b>Customer</b>(<u>CustomerID</u>, CustomerName, Email [UNIQUE], Phone, City)</li>
+<li><b>Category</b>(<u>CategoryID</u>, CategoryName [UNIQUE])</li>
+<li><b>Product</b>(<u>ProductID</u>, ProductName, CategoryID [FK → Category.CategoryID], Price, Stock)</li>
+<li><b>Orders</b>(<u>OrderID</u>, CustomerID [FK → Customer.CustomerID], OrderDate, Status)</li>
+<li><b>Order_Item</b>(<u>OrderItemID</u>, OrderID [FK → Orders.OrderID], ProductID [FK → Product.ProductID], Quantity, UnitPrice)</li>
+<li><b>Payment</b>(<u>PaymentID</u>, OrderID [FK → Orders.OrderID, UNIQUE], PaymentDate, Amount, PaymentMethod, PaymentStatus)</li>
+</ul>
+<p>Names above use each version’s own case and separators to avoid ambiguity. In the executable schema, foreign-key columns are required, Order_Item.Quantity is positive, prices/stock/payment amounts are nonnegative or positive as declared, and the relevant status/method values are constrained with ENUMs. The complete SQL is reproduced in Section 14 and provided as a standalone <code>.sql</code> file.</p>
+</section>
+
+<section class="page">
+<h2>12. Table Design</h2>
+<p>The following compact design dictionary describes the executable MySQL version. It is the schema created by the script, not a transcription of all Review-2 PPT fields.</p>
+<table><thead><tr><th>Table</th><th>Column</th><th>Type</th><th>Key / rule</th></tr></thead><tbody>
+<tr><td>Customer</td><td>CustomerID</td><td>INT</td><td>PK</td></tr><tr><td>Customer</td><td>CustomerName</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+<tr><td>Customer</td><td>Email</td><td>VARCHAR(120)</td><td>NOT NULL, UNIQUE</td></tr><tr><td>Customer</td><td>Phone</td><td>VARCHAR(20)</td><td>NOT NULL</td></tr><tr><td>Customer</td><td>City</td><td>VARCHAR(80)</td><td>NOT NULL</td></tr>
+<tr><td>Category</td><td>CategoryID</td><td>INT</td><td>PK</td></tr><tr><td>Category</td><td>CategoryName</td><td>VARCHAR(80)</td><td>NOT NULL, UNIQUE</td></tr>
+</tbody></table>
+<p><b>Customer</b> stores person-level descriptors used by the demonstration. Email uniqueness prevents two rows from using the same address. <b>Category</b> contains the classification name once; products refer to its identifier rather than repeating category text.</p>
+<table><thead><tr><th>Table</th><th>Column</th><th>Type</th><th>Key / rule</th></tr></thead><tbody>
+<tr><td>Product</td><td>ProductID</td><td>INT</td><td>PK</td></tr><tr><td>Product</td><td>ProductName</td><td>VARCHAR(120)</td><td>NOT NULL</td></tr><tr><td>Product</td><td>CategoryID</td><td>INT</td><td>NOT NULL, FK → Category</td></tr><tr><td>Product</td><td>Price</td><td>DECIMAL(10,2)</td><td>NOT NULL, CHECK &gt; 0</td></tr><tr><td>Product</td><td>Stock</td><td>INT</td><td>NOT NULL DEFAULT 0, CHECK ≥ 0</td></tr>
+</tbody></table>
+<p><b>Product</b> holds the current listed unit price and stock quantity for this exercise. Inventory movements and historical price changes are not modeled. Price is required and greater than zero; stock is initialized to zero when omitted and cannot be negative.</p>
+</section>
+
+<section class="page">
+<h2>12. Table Design (continued)</h2>
+<table><thead><tr><th>Table</th><th>Column</th><th>Type</th><th>Key / rule</th></tr></thead><tbody>
+<tr><td>Orders</td><td>OrderID</td><td>INT</td><td>PK</td></tr><tr><td>Orders</td><td>CustomerID</td><td>INT</td><td>NOT NULL, FK → Customer</td></tr><tr><td>Orders</td><td>OrderDate</td><td>DATE</td><td>NOT NULL</td></tr><tr><td>Orders</td><td>Status</td><td>ENUM</td><td>Pending, Processing, Shipped, Delivered, Cancelled; default Pending</td></tr>
+<tr><td>Order_Item</td><td>OrderItemID</td><td>INT</td><td>PK</td></tr><tr><td>Order_Item</td><td>OrderID</td><td>INT</td><td>NOT NULL, FK → Orders</td></tr><tr><td>Order_Item</td><td>ProductID</td><td>INT</td><td>NOT NULL, FK → Product</td></tr><tr><td>Order_Item</td><td>Quantity</td><td>INT</td><td>NOT NULL, CHECK &gt; 0</td></tr><tr><td>Order_Item</td><td>UnitPrice</td><td>DECIMAL(10,2)</td><td>NOT NULL, CHECK ≥ 0</td></tr>
+</tbody></table>
+<p><b>Orders</b> stores the header. <b>Order_Item</b> stores line facts and has its own surrogate primary key. The script does not add a UNIQUE(OrderID, ProductID) constraint; therefore the SQL permits separate lines for the same product in one order. The design does not assert that repeated lines are impossible.</p>
+<table><thead><tr><th>Table</th><th>Column</th><th>Type</th><th>Key / rule</th></tr></thead><tbody>
+<tr><td>Payment</td><td>PaymentID</td><td>INT</td><td>PK</td></tr><tr><td>Payment</td><td>OrderID</td><td>INT</td><td>NOT NULL, UNIQUE, FK → Orders</td></tr><tr><td>Payment</td><td>PaymentDate</td><td>DATE</td><td>NOT NULL</td></tr><tr><td>Payment</td><td>Amount</td><td>DECIMAL(10,2)</td><td>NOT NULL, CHECK ≥ 0</td></tr><tr><td>Payment</td><td>PaymentMethod</td><td>ENUM</td><td>Cash, UPI, Credit Card, Debit Card, Net Banking</td></tr><tr><td>Payment</td><td>PaymentStatus</td><td>ENUM</td><td>Pending, Paid, Failed, Refunded; default Pending</td></tr>
+</tbody></table>
+<p><b>Payment</b> stores one payment record per order at most. The standalone script uses InnoDB so that foreign keys and transaction examples operate using a transactional engine.</p>
+</section>
+
+<section class="page">
+<h2>13. Normalization</h2>
+<h3>Purpose and assumptions</h3>
+<p>Normalization organizes relations to reduce avoidable duplication and update anomalies. The reasoning below uses only the attributes and dependencies implied by the supplied design. It does not claim that a functional dependency is enforced merely because it appears conceptually plausible; primary, foreign, unique, and check constraints in the script are separately documented.</p>
+<h3>First Normal Form (1NF)</h3>
+<p>A relation is in 1NF when each row/column intersection contains one value from its domain, there are no repeating groups, and rows can be uniquely identified. The proposed tables use one column per value: for example, Customer has a single Email, and each Order_Item row represents one product line with one Quantity and one UnitPrice. A list of products is not stored as a comma-separated value in Orders; each product line is represented as a separate Order_Item row.</p>
+<p>The six relations have primary keys: Customer_ID, Category_ID, Product_ID, Order_ID, Order_Item_ID, and Payment_ID in the PPT model; CustomerID, CategoryID, ProductID, OrderID, OrderItemID, and PaymentID in the executable schema. These keys distinguish records. The PPT sample counts are 15, 6, 20, 30, 64, and 30; the compact script seed counts are separately 5, 3, 5, 5, 6, and 5.</p>
+<h3>Second Normal Form (2NF)</h3>
+<p>2NF requires 1NF and that each non-key attribute depend on the whole candidate key rather than only part of a composite key. Each designed table uses a single-column primary key, so there is no proper subset of that primary key on which a non-key column could depend. For Order_Item, Order_Item_ID identifies the entire line; Quantity and Unit_Price describe that line. In a natural-key alternative (Order_ID, Product_ID), a separate-line design would need an explicit rule for duplicate product lines; the provided schema avoids assuming such a composite key and uses Order_Item_ID.</p>
+</section>
+
+<section class="page">
+<h2>13. Normalization (continued)</h2>
+<h3>Third Normal Form (3NF)</h3>
+<p>3NF requires 2NF and prevents non-key attributes from depending transitively on a key through another non-key attribute. The decomposition places category names in Category rather than repeating them for every Product; customer descriptors in Customer rather than repeating them in every Orders row; and product descriptions in Product rather than repeating them in Order_Item. A line stores the historical Unit_Price / UnitPrice needed to calculate its line amount instead of assuming that a product’s current listed price always equals the price used in a past order.</p>
+<p>At the intended conceptual level, each relation’s descriptive attributes depend on its own identifier: Customer_ID → customer attributes; Category_ID → category attributes; Product_ID → product attributes including its category reference; Order_ID → order header attributes; Order_Item_ID → its order, product, quantity, unit price, and discount; Payment_ID → payment attributes. Payment.Order_ID is also unique, so it identifies at most one payment row. These dependencies explain the decomposition; they do not prove that every possible business rule is implemented.</p>
+<h3>Normalization checks and design boundaries</h3>
+<ul>
+<li>Orders–Products is not stored as a repeating set in Orders; Order_Item decomposes the many-to-many association.</li>
+<li>Customer and category names are stored once in their parent entities and reached through foreign keys.</li>
+<li>Product current Price and Order_Item Unit_Price have different meanings: current catalog price versus recorded line price.</li>
+<li>The SQL version has no Discount, Address, Registration_Date, Total_Amount, Stock_Quantity, or Unit columns; normalization statements about those fields refer only to the PPT design.</li>
+<li>Payment one-to-one is supported with a unique Payment order reference; mandatory existence of a payment for every order is not enforced.</li>
+</ul>
+<p>Normalization is not the same as claiming that the schema handles every operational concern. For example, inventory reduction, refund lifecycle, order-total reconciliation, and payment amounts matching order totals would require additional rules, procedures, or application logic and are not implemented in the supplied script.</p>
+</section>
+
+<section class="page">
+<h2>14. SQL Implementation</h2>
+<p>The complete runnable companion script is reproduced below. It creates <code>RetailSalesAnalytics</code>, defines the six executable tables and foreign keys, seeds the compact illustrative dataset, runs schema checks, demonstrates CRUD, joins, analytics, the <code>SalesReport</code> view, and transaction control. The script is designed for MySQL 8.0.16 or later so CHECK constraints are enforced.</p>
+<p><b>Data boundary:</b> The initial data counts here are 5 customers, 3 categories, 5 products, 5 orders, 6 order items, and 5 payments. A temporary customer is created/updated/deleted for CRUD; a distinct additional customer is then inserted. Test transaction rows do not remain in the final data. Final counts are 6, 3, 5, 5, 6, and 5. These are not the PPT counts.</p>
+<p><b>Execution:</b> Run the file in a MySQL client with permission to create a database. The database and tables use IF NOT EXISTS; seed rows use MySQL upsert syntax. Test statements use fixed IDs and clean up their test records. `VALUES()` in ON DUPLICATE KEY UPDATE is supported by MySQL but deprecated in recent MySQL 8.0 releases; it remains included here for compatibility with the chosen MySQL 8.0 baseline and may be updated to row-alias syntax for a newer installation.</p>
+<pre>-- Retail Sales &amp; Customer Analytics
+-- B.Tech Data Science DBMS Cornerstone Project
+-- MySQL implementation: six tables with the exact executable column names.
+-- Illustrative sample rows only; they are not the Review-2 PPT dataset.
+-- Compatible with MySQL 8.0.16+ (CHECK constraints are enforced).
+
+CREATE DATABASE IF NOT EXISTS RetailSalesAnalytics
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+USE RetailSalesAnalytics;
+
+CREATE TABLE IF NOT EXISTS Customer (
+    CustomerID INT PRIMARY KEY,
+    CustomerName VARCHAR(100) NOT NULL,
+    Email VARCHAR(120) NOT NULL UNIQUE,
+    Phone VARCHAR(20) NOT NULL,
+    City VARCHAR(80) NOT NULL
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS Category (
+    CategoryID INT PRIMARY KEY,
+    CategoryName VARCHAR(80) NOT NULL UNIQUE
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS Product (
+    ProductID INT PRIMARY KEY,
+    ProductName VARCHAR(120) NOT NULL,
+    CategoryID INT NOT NULL,
+    Price DECIMAL(10,2) NOT NULL,
+    Stock INT NOT NULL DEFAULT 0,
+    CONSTRAINT chk_product_price CHECK (Price &gt; 0),
+    CONSTRAINT chk_product_stock CHECK (Stock &gt;= 0),
+    CONSTRAINT fk_product_category
+      FOREIGN KEY (CategoryID) REFERENCES Category(CategoryID)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS Orders (
+    OrderID INT PRIMARY KEY,
+    CustomerID INT NOT NULL,
+    OrderDate DATE NOT NULL,
+    Status ENUM(&#39;Pending&#39;,&#39;Processing&#39;,&#39;Shipped&#39;,&#39;Delivered&#39;,&#39;Cancelled&#39;)
+      NOT NULL DEFAULT &#39;Pending&#39;,
+    CONSTRAINT fk_orders_customer
+      FOREIGN KEY (CustomerID) REFERENCES Customer(CustomerID)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS Order_Item (
+    OrderItemID INT PRIMARY KEY,
+    OrderID INT NOT NULL,
+    ProductID INT NOT NULL,
+    Quantity INT NOT NULL,
+    UnitPrice DECIMAL(10,2) NOT NULL,
+    CONSTRAINT chk_order_item_quantity CHECK (Quantity &gt; 0),
+    CONSTRAINT chk_order_item_unit_price CHECK (UnitPrice &gt;= 0),
+    CONSTRAINT fk_order_item_order
+      FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+    CONSTRAINT fk_order_item_product
+      FOREIGN KEY (ProductID) REFERENCES Product(ProductID)
+) ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS Payment (
+    PaymentID INT PRIMARY KEY,
+    OrderID INT NOT NULL UNIQUE,
+    PaymentDate DATE NOT NULL,
+    Amount DECIMAL(10,2) NOT NULL,
+    PaymentMethod ENUM(&#39;Cash&#39;,&#39;UPI&#39;,&#39;Credit Card&#39;,&#39;Debit Card&#39;,&#39;Net Banking&#39;)
+      NOT NULL,
+    PaymentStatus ENUM(&#39;Pending&#39;,&#39;Paid&#39;,&#39;Failed&#39;,&#39;Refunded&#39;)
+      NOT NULL DEFAULT &#39;Pending&#39;,
+    CONSTRAINT chk_payment_amount CHECK (Amount &gt;= 0),
+    CONSTRAINT fk_payment_order
+      FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+) ENGINE = InnoDB;
+
+-- Initial seed counts: Customer 5, Category 3, Product 5,
+-- Orders 5, Order_Item 6, Payment 5.
+INSERT INTO Customer (CustomerID, CustomerName, Email, Phone, City) VALUES
+  (1, &#39;Aarav Sharma&#39;, &#39;aarav@example.test&#39;, &#39;9000000001&#39;, &#39;Bengaluru&#39;),
+  (2, &#39;Priya Nair&#39;, &#39;priya@example.test&#39;, &#39;9000000002&#39;, &#39;Kochi&#39;),
+  (3, &#39;Neha Rao&#39;, &#39;neha@example.test&#39;, &#39;9000000003&#39;, &#39;Hyderabad&#39;),
+  (4, &#39;Rohan Iyer&#39;, &#39;rohan@example.test&#39;, &#39;9000000004&#39;, &#39;Chennai&#39;),
+  (5, &#39;Sara Khan&#39;, &#39;sara@example.test&#39;, &#39;9000000005&#39;, &#39;Vijayawada&#39;)
+ON DUPLICATE KEY UPDATE
+  CustomerName = VALUES(CustomerName), Email = VALUES(Email),
+  Phone = VALUES(Phone), City = VALUES(City);
+
+INSERT INTO Category (CategoryID, CategoryName) VALUES
+  (1, &#39;Groceries&#39;),
+  (2, &#39;Electronics&#39;),
+  (3, &#39;Home&#39;)
+ON DUPLICATE KEY UPDATE CategoryName = VALUES(CategoryName);
+
+INSERT INTO Product (ProductID, ProductName, CategoryID, Price, Stock) VALUES
+  (1, &#39;Wireless Earbuds&#39;, 2, 2499.00, 42),
+  (2, &#39;Bluetooth Speaker&#39;, 2, 1799.00, 8),
+  (3, &#39;Rice 5 kg&#39;, 1, 650.00, 25),
+  (4, &#39;Mixer Grinder&#39;, 3, 3499.00, 4),
+  (5, &#39;Water Bottle&#39;, 3, 499.00, 50)
+ON DUPLICATE KEY UPDATE
+  ProductName = VALUES(ProductName), CategoryID = VALUES(CategoryID),
+  Price = VALUES(Price), Stock = VALUES(Stock);
+
+INSERT INTO Orders (OrderID, CustomerID, OrderDate, Status) VALUES
+  (1, 1, &#39;2026-01-05&#39;, &#39;Delivered&#39;),
+  (2, 2, &#39;2026-01-18&#39;, &#39;Shipped&#39;),
+  (3, 3, &#39;2026-02-10&#39;, &#39;Delivered&#39;),
+  (4, 4, &#39;2026-02-21&#39;, &#39;Cancelled&#39;),
+  (5, 5, &#39;2026-03-02&#39;, &#39;Pending&#39;)
+ON DUPLICATE KEY UPDATE
+  CustomerID = VALUES(CustomerID), OrderDate = VALUES(OrderDate),
+  Status = VALUES(Status);
+
+INSERT INTO Order_Item
+  (OrderItemID, OrderID, ProductID, Quantity, UnitPrice) VALUES
+  (1, 1, 1, 2, 2499.00),
+  (2, 1, 2, 1, 1799.00),
+  (3, 2, 3, 2, 650.00),
+  (4, 3, 4, 1, 3499.00),
+  (5, 4, 5, 3, 499.00),
+  (6, 5, 1, 1, 2499.00)
+ON DUPLICATE KEY UPDATE
+  OrderID = VALUES(OrderID), ProductID = VALUES(ProductID),
+  Quantity = VALUES(Quantity), UnitPrice = VALUES(UnitPrice);
+
+INSERT INTO Payment
+  (PaymentID, OrderID, PaymentDate, Amount, PaymentMethod, PaymentStatus) VALUES
+  (1, 1, &#39;2026-01-05&#39;, 6797.00, &#39;UPI&#39;, &#39;Paid&#39;),
+  (2, 2, &#39;2026-01-18&#39;, 1300.00, &#39;Credit Card&#39;, &#39;Paid&#39;),
+  (3, 3, &#39;2026-02-10&#39;, 3499.00, &#39;Debit Card&#39;, &#39;Paid&#39;),
+  (4, 4, &#39;2026-02-21&#39;, 1497.00, &#39;Cash&#39;, &#39;Refunded&#39;),
+  (5, 5, &#39;2026-03-02&#39;, 2499.00, &#39;Net Banking&#39;, &#39;Pending&#39;)
+ON DUPLICATE KEY UPDATE
+  OrderID = VALUES(OrderID), PaymentDate = VALUES(PaymentDate),
+  Amount = VALUES(Amount), PaymentMethod = VALUES(PaymentMethod),
+  PaymentStatus = VALUES(PaymentStatus);
+
+-- Schema inspection and initial seed-count verification.
+SHOW TABLES;
+DESCRIBE Customer;
+DESCRIBE Category;
+DESCRIBE Product;
+DESCRIBE Orders;
+DESCRIBE Order_Item;
+DESCRIBE Payment;
+
+SELECT &#39;Customer&#39; AS TableName, COUNT(*) AS RowCount FROM Customer
+UNION ALL SELECT &#39;Category&#39;, COUNT(*) FROM Category
+UNION ALL SELECT &#39;Product&#39;, COUNT(*) FROM Product
+UNION ALL SELECT &#39;Orders&#39;, COUNT(*) FROM Orders
+UNION ALL SELECT &#39;Order_Item&#39;, COUNT(*) FROM Order_Item
+UNION ALL SELECT &#39;Payment&#39;, COUNT(*) FROM Payment;
+
+-- CRUD demonstration: create, read, update, and delete an isolated test row.
+INSERT INTO Customer (CustomerID, CustomerName, Email, Phone, City)
+VALUES (9999, &#39;Temporary CRUD Test&#39;, &#39;crud-test@example.test&#39;, &#39;9000000099&#39;, &#39;Test City&#39;)
+ON DUPLICATE KEY UPDATE
+  CustomerName = VALUES(CustomerName), Email = VALUES(Email),
+  Phone = VALUES(Phone), City = VALUES(City);
+
+SELECT CustomerID, CustomerName, Email, Phone, City
+FROM Customer
+WHERE CustomerID = 9999;
+
+UPDATE Customer
+SET Phone = &#39;9000000100&#39;
+WHERE CustomerID = 9999;
+
+SELECT CustomerID, CustomerName, Phone
+FROM Customer
+WHERE CustomerID = 9999;
+
+DELETE FROM Customer
+WHERE CustomerID = 9999;
+
+-- One additional persistent customer, as a separate step after the initial seed.
+INSERT INTO Customer (CustomerID, CustomerName, Email, Phone, City)
+VALUES (6, &#39;Devika Menon&#39;, &#39;devika@example.test&#39;, &#39;9000000006&#39;, &#39;Visakhapatnam&#39;)
+ON DUPLICATE KEY UPDATE
+  CustomerName = VALUES(CustomerName), Email = VALUES(Email),
+  Phone = VALUES(Phone), City = VALUES(City);
+
+-- Basic retrieval, filtering, and ordering.
+SELECT * FROM Customer ORDER BY CustomerID;
+SELECT ProductName, Price, Stock
+FROM Product
+WHERE Price &gt; 1000
+ORDER BY Price DESC;
+
+-- JOIN examples.
+SELECT c.CustomerName, o.OrderID, o.OrderDate, o.Status
+FROM Customer AS c
+JOIN Orders AS o ON o.CustomerID = c.CustomerID
+ORDER BY o.OrderID;
+
+SELECT o.OrderID, p.ProductName, oi.Quantity, oi.UnitPrice
+FROM Orders AS o
+JOIN Order_Item AS oi ON oi.OrderID = o.OrderID
+JOIN Product AS p ON p.ProductID = oi.ProductID
+ORDER BY o.OrderID, oi.OrderItemID;
+
+SELECT p.ProductName, c.CategoryName
+FROM Product AS p
+JOIN Category AS c ON c.CategoryID = p.CategoryID
+ORDER BY c.CategoryName, p.ProductName;
+
+SELECT o.OrderID, py.PaymentMethod, py.PaymentStatus, py.Amount
+FROM Orders AS o
+LEFT JOIN Payment AS py ON py.OrderID = o.OrderID
+ORDER BY o.OrderID;
+
+-- Aggregate analytics. Cancelled orders are excluded from sales measures.
+SELECT SUM(oi.Quantity * oi.UnitPrice) AS TotalSales
+FROM Orders AS o
+JOIN Order_Item AS oi ON oi.OrderID = o.OrderID
+WHERE o.Status &lt;&gt; &#39;Cancelled&#39;;
+
+SELECT DATE_FORMAT(o.OrderDate, &#39;%Y-%m&#39;) AS SalesMonth,
+       SUM(oi.Quantity * oi.UnitPrice) AS MonthlyRevenue
+FROM Orders AS o
+JOIN Order_Item AS oi ON oi.OrderID = o.OrderID
+WHERE o.Status &lt;&gt; &#39;Cancelled&#39;
+GROUP BY DATE_FORMAT(o.OrderDate, &#39;%Y-%m&#39;)
+ORDER BY SalesMonth;
+
+SELECT p.ProductName, SUM(oi.Quantity) AS UnitsSold,
+       SUM(oi.Quantity * oi.UnitPrice) AS ProductSales
+FROM Product AS p
+JOIN Order_Item AS oi ON oi.ProductID = p.ProductID
+JOIN Orders AS o ON o.OrderID = oi.OrderID
+WHERE o.Status &lt;&gt; &#39;Cancelled&#39;
+GROUP BY p.ProductID, p.ProductName
+ORDER BY UnitsSold DESC, p.ProductName;
+
+SELECT c.CategoryName,
+       SUM(oi.Quantity * oi.UnitPrice) AS CategorySales
+FROM Category AS c
+JOIN Product AS p ON p.CategoryID = c.CategoryID
+JOIN Order_Item AS oi ON oi.ProductID = p.ProductID
+JOIN Orders AS o ON o.OrderID = oi.OrderID
+WHERE o.Status &lt;&gt; &#39;Cancelled&#39;
+GROUP BY c.CategoryID, c.CategoryName
+ORDER BY CategorySales DESC;
+
+SELECT c.CategoryName,
+       SUM(oi.Quantity * oi.UnitPrice) AS CategorySales
+FROM Category AS c
+JOIN Product AS p ON p.CategoryID = c.CategoryID
+JOIN Order_Item AS oi ON oi.ProductID = p.ProductID
+JOIN Orders AS o ON o.OrderID = oi.OrderID
+WHERE o.Status &lt;&gt; &#39;Cancelled&#39;
+GROUP BY c.CategoryID, c.CategoryName
+HAVING SUM(oi.Quantity * oi.UnitPrice) &gt; 2000
+ORDER BY CategorySales DESC;
+
+SELECT MAX(Price) AS HighestProductPrice
+FROM Product;
+
+SELECT o.Status, COUNT(*) AS OrderCount
+FROM Orders AS o
+GROUP BY o.Status
+ORDER BY o.Status;
+
+SELECT PaymentStatus, COUNT(*) AS PaymentCount
+FROM Payment
+GROUP BY PaymentStatus
+ORDER BY PaymentStatus;
+
+SELECT p.ProductID, p.ProductName, p.Stock
+FROM Product AS p
+WHERE p.Stock &lt; 10
+ORDER BY p.Stock;
+
+-- SalesReport summarizes item-level sales per order.
+CREATE OR REPLACE VIEW SalesReport AS
+SELECT o.OrderID, o.OrderDate, o.Status, c.CustomerName,
+       COALESCE(SUM(oi.Quantity * oi.UnitPrice), 0.00) AS SalesAmount
+FROM Orders AS o
+JOIN Customer AS c ON c.CustomerID = o.CustomerID
+LEFT JOIN Order_Item AS oi ON oi.OrderID = o.OrderID
+GROUP BY o.OrderID, o.OrderDate, o.Status, c.CustomerName;
+
+SELECT OrderID, OrderDate, CustomerName, Status, SalesAmount
+FROM SalesReport
+ORDER BY OrderID;
+
+-- Transaction examples: one committed row followed by cleanup, then rollback.
+START TRANSACTION;
+INSERT INTO Customer (CustomerID, CustomerName, Email, Phone, City)
+VALUES (9001, &#39;Committed Transaction Test&#39;, &#39;commit-test@example.test&#39;,
+        &#39;9000000901&#39;, &#39;Test City&#39;);
+COMMIT;
+
+DELETE FROM Customer
+WHERE CustomerID = 9001;
+
+START TRANSACTION;
+INSERT INTO Customer (CustomerID, CustomerName, Email, Phone, City)
+VALUES (9002, &#39;Rolled Back Transaction Test&#39;, &#39;rollback-test@example.test&#39;,
+        &#39;9000000902&#39;, &#39;Test City&#39;);
+ROLLBACK;
+
+SELECT CustomerID, CustomerName
+FROM Customer
+WHERE CustomerID IN (9001, 9002);
+
+-- Final counts include the one additional customer and exclude test rows.
+SELECT &#39;Customer&#39; AS TableName, COUNT(*) AS RowCount FROM Customer
+UNION ALL SELECT &#39;Category&#39;, COUNT(*) FROM Category
+UNION ALL SELECT &#39;Product&#39;, COUNT(*) FROM Product
+UNION ALL SELECT &#39;Orders&#39;, COUNT(*) FROM Orders
+UNION ALL SELECT &#39;Order_Item&#39;, COUNT(*) FROM Order_Item
+UNION ALL SELECT &#39;Payment&#39;, COUNT(*) FROM Payment;
+</pre>
+</section>
+
+<section class="page">
+<h2>15. SQL Queries and Screenshots</h2>
+<h3>Expected outputs for the supplied illustrative seed</h3>
+<p>These are expected values derived directly from the rows in Section 14. They are not the Review-2 PPT sample analytics. Sales values use <code>Quantity × UnitPrice</code> and exclude order 4 because its status is Cancelled.</p>
+<table><thead><tr><th>Check/query</th><th>Expected result</th><th>Explanation</th></tr></thead><tbody>
+<tr><td>Initial table counts</td><td>Customer 5; Category 3; Product 5; Orders 5; Order_Item 6; Payment 5</td><td>Immediately after the initial seed inserts.</td></tr>
+<tr><td>Final table counts</td><td>Customer 6; Category 3; Product 5; Orders 5; Order_Item 6; Payment 5</td><td>Temporary CRUD and transaction rows removed; one extra customer retained.</td></tr>
+<tr><td>Total non-cancelled sales</td><td>14095.00</td><td>6797 + 1300 + 3499 + 2499.</td></tr>
+<tr><td>Monthly revenue</td><td>2026-01: 8097.00; 2026-02: 3499.00; 2026-03: 2499.00</td><td>Cancelled February order is excluded.</td></tr>
+<tr><td>Highest product price</td><td>3499.00</td><td>Mixer Grinder.</td></tr>
+<tr><td>Order status counts</td><td>Delivered 2; Shipped 1; Cancelled 1; Pending 1</td><td>Grouped across the five orders.</td></tr>
+<tr><td>Payment status counts</td><td>Paid 3; Refunded 1; Pending 1</td><td>Grouped across the five payment records.</td></tr>
+<tr><td>Low stock (Stock &lt; 10)</td><td>Bluetooth Speaker: 8; Mixer Grinder: 4</td><td>Two products match the WHERE condition.</td></tr>
+</tbody></table>
+</section>
+
+<section class="page">
+<h2>15. SQL Queries and Screenshots (continued)</h2>
+<h3>Additional expected analytic results</h3>
+<table><thead><tr><th>Analysis</th><th>Expected output</th></tr></thead><tbody>
+<tr><td>Top products by units sold (cancelled order excluded)</td><td>Wireless Earbuds: 3 units, 7497.00 sales; Rice 5 kg: 2 units, 1300.00; Bluetooth Speaker: 1 unit, 1799.00; Mixer Grinder: 1 unit, 3499.00.</td></tr>
+<tr><td>Category sales (cancelled order excluded)</td><td>Electronics: 9296.00; Home: 3499.00; Groceries: 1300.00.</td></tr>
+<tr><td>HAVING CategorySales &gt; 2000</td><td>Electronics: 9296.00; Home: 3499.00.</td></tr>
+<tr><td>SalesReport rows</td><td>Five order rows; order 4 remains visible with status Cancelled and SalesAmount 1497.00 because the view does not filter status.</td></tr>
+<tr><td>Transaction verification SELECT</td><td>No rows for CustomerID 9001 or 9002 after the explicit cleanup and rollback.</td></tr>
+</tbody></table>
+<p class="note">The sample makes order 4’s item amount visible in SalesReport even though aggregate sales queries intentionally exclude cancelled orders. This is deliberate: the view is an order-level listing of line totals, while the analytics apply a stated cancellation filter.</p>
+<h3>Screenshot evidence placeholders</h3>
+<p>Replace each boxed placeholder with a screenshot captured from the team’s own MySQL client after running the supplied script. Do not insert fabricated or externally sourced screenshots. Ensure the visible database/table names and result grids correspond to this project’s executable schema.</p>
+<div class="placeholder">Screenshot 1 — MySQL client showing RetailSalesAnalytics and SHOW TABLES output<br>[Insert genuine screenshot here]</div>
+<div class="placeholder">Screenshot 2 — DESCRIBE output for Customer, Product, Orders, Order_Item, and Payment<br>[Insert genuine screenshot here]</div>
+</section>
+
+<section class="page">
+<h2>15. SQL Queries and Screenshots (continued)</h2>
+<div class="placeholder">Screenshot 3 — Initial and final table-count verification output<br>[Insert genuine screenshot here]</div>
+<div class="placeholder">Screenshot 4 — CRUD operations and temporary-row cleanup<br>[Insert genuine screenshot here]</div>
+<div class="placeholder">Screenshot 5 — Customer/order and order/product JOIN results<br>[Insert genuine screenshot here]</div>
+<div class="placeholder">Screenshot 6 — Sales totals, monthly/category analysis, and HAVING result<br>[Insert genuine screenshot here]</div>
+<div class="placeholder">Screenshot 7 — SalesReport view and transaction verification<br>[Insert genuine screenshot here]</div>
+<h3>Suggested capture practice</h3>
+<ol>
+<li>Run the script from top to bottom in a clean MySQL session.</li>
+<li>Capture the query and its complete result grid together; keep table headings visible.</li>
+<li>Do not edit result values or imply that the compact dataset contains the PPT’s sample counts.</li>
+<li>If the local MySQL client reports a version-specific warning for upsert syntax, record it accurately; do not treat a warning as a result row.</li>
+<li>Use captions that identify the exact query purpose and the compact-script dataset.</li>
+</ol>
+</section>
+
+<section class="page">
+<h2>16. Conclusion</h2>
+<p>This project demonstrates the application of relational database concepts to a retail sales and customer analytics problem. The six entities express customer, category, product, order header, order line, and payment facts. Primary and foreign keys establish the intended references; Order_Item resolves the Orders–Products many-to-many relationship; a unique payment order reference represents the intended one-to-one association.</p>
+<p>The Review-2 design is the broader specification, with the supplied attributes, constraints, cardinalities, and counts of 15 customers, 6 categories, 20 products, 30 orders, 64 order items, and 30 payments. The separate MySQL implementation uses the exact six-table compact schema and smaller initial seed of 5 customers, 3 categories, 5 products, 5 orders, 6 order items, and 5 payments. The distinction is maintained throughout this report so the executable output is not presented as evidence of the larger PPT dataset.</p>
+<p>The SQL script demonstrates database/table creation, inserts, CRUD, SELECT filters, joins, aggregates, a view, transaction commit and rollback, and structural/count checks. Under the given illustrative data, non-cancelled item sales equal 14095.00 and the category/month totals are reproducible from the provided order lines. The report also explains what the script does not implement, including discounts, stored order totals, dashboards, inventory movements, and production integrations.</p>
+<p>The project meets its educational purpose by joining conceptual modeling, relational design, normalization, implementation, and query-based analysis in one clearly scoped deliverable. The next step for any extension would be to define additional business rules and validate them with appropriate data and tests.</p>
+</section>
+
+<section class="page">
+<h2>17. Future Enhancements</h2>
+<ol>
+<li><b>Implement the full PPT design:</b> add address, registration date, description, stock quantity, unit, total amount, order status naming, discount, and the complete specified attributes to a separately versioned schema and migration.</li>
+<li><b>Order-total reconciliation:</b> define a single rule for line extensions, discounts, rounding, and order totals; then enforce or test it with transactions or controlled application logic.</li>
+<li><b>Inventory movement:</b> record stock changes as auditable movements rather than relying only on a mutable stock number; specify how cancellations and returns affect availability.</li>
+<li><b>Payment lifecycle:</b> model multiple payment attempts or partial payments if required; define refund and reconciliation behavior before changing the current one-payment design.</li>
+<li><b>Time-based reporting:</b> build validated reports for monthly revenue, customer retention, repeat purchases, and category performance using a defined date range and cancellation/refund policy.</li>
+<li><b>Indexes and query plans:</b> measure workloads first, then add indexes on frequently joined or filtered foreign keys and date/status fields.</li>
+<li><b>Access control and privacy:</b> introduce least-privilege database users, retention rules, and protection for real personal data before production use.</li>
+<li><b>Automated validation:</b> add repeatable tests for foreign-key rejection, CHECK behavior, transaction rollback, expected report totals, and seed row counts.</li>
+<li><b>Visualization:</b> connect a dashboard only after the underlying metric definitions and data quality checks are approved.</li>
+</ol>
+<p>These items are proposals, not features currently claimed. Any enhancement that changes cardinality, keys, or the stored attributes should be reflected consistently in ER diagrams, relational schemas, documentation, and SQL migrations.</p>
+</section>
+
+<section class="page">
+<h2>18. References</h2>
+<ol>
+<li>Aditya University, School of Computing, Department of Data Science. <i>DBMS Cornerstone Project brief: Retail Sales &amp; Customer Analytics</i>. User-provided project requirements, team data, PPT design attributes, cardinalities, and sample counts.</li>
+<li><i>Review-2 (Dbms).pptx</i>, supplied project presentation. Used to verify the slide-by-slide design topics and the explicitly separated Review-2 conceptual design.</li>
+<li>Oracle. <i>MySQL 8.0 Reference Manual</i>. SQL statement reference and data definition, constraints, joins, aggregate functions, views, and transaction topics. <a href="https://dev.mysql.com/doc/refman/8.0/en/">https://dev.mysql.com/doc/refman/8.0/en/</a></li>
+<li>Elmasri, R. and Navathe, S. B. <i>Fundamentals of Database Systems</i>. Relational modeling, ER design, and normalization concepts.</li>
+<li>Silberschatz, A., Korth, H. F., and Sudarshan, S. <i>Database System Concepts</i>. Relational schema, integrity constraints, SQL, and transaction fundamentals.</li>
+</ol>
+<p class="small">The reference list identifies foundational materials and the supplied project artifacts. No external retailer dataset, measured organizational process, or real transaction source is claimed. Web references should be consulted for the documentation corresponding to the installed MySQL version.</p>
+<p class="center" style="margin-top:45pt"><b>— End of Documentation —</b></p>
+</section>
+</body>
+</html>
