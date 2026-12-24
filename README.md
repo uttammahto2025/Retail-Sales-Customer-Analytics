@@ -1,79 +1,188 @@
-# Retail Sales & Customer Analytics
+# 🛒 Retail Sales & Customer Analytics
 
-<div align="center">
+### B.Tech Data Science | DBMS Cornerstone Project | Review-2
 
-### B.Tech Data Science DBMS Cornerstone Project — Review-2
-**Aditya University, Surampalem**
+<p align="center">
+  <b>Aditya University, Surampalem</b>
+</p>
 
-[![MySQL](https://img.shields.io/badge/Database-MySQL%208.0.46-005C84?style=for-the-badge&logo=mysql&logoColor=white)](https://dev.mysql.com/)
-[![Frontend](https://img.shields.io/badge/UI-HTML5%20%7C%20Tailwind%20%7C%20Chart.js-2563EB?style=for-the-badge&logo=html5&logoColor=white)](#frontend-architecture)
-[![Status](https://img.shields.io/badge/Review--2-Ready-10B981?style=for-the-badge)](#submission-checklist)
-[![Repo](https://img.shields.io/badge/GitHub-uttammahto2025-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/uttammahto2025/Retail-Sales-Customer-Analytics)
-
-</div>
-
----
-
-## Table of Contents
-
-1. [Project Overview](#project-overview)
-2. [Team & Mentorship](#team--mentorship)
-3. [Technology Stack](#technology-stack)
-4. [System Architecture](#system-architecture)
-5. [Database Schema & Reconciliation](#database-schema--reconciliation)
-6. [Frontend Architecture](#frontend-architecture)
-7. [Repository Structure](#repository-structure)
-8. [Setup & Execution Guide](#setup--execution-guide)
-9. [Git & GitHub Workflow](#git--github-workflow)
-10. [Review-2 Demo & Viva Guide](#review-2-demo--viva-guide)
-11. [Submission Checklist](#submission-checklist)
+<p align="center">
+  ![MySQL](https://img.shields.io/badge/MySQL-8.0.46-blue?logo=mysql)
+  ![HTML](https://img.shields.io/badge/HTML5-orange?logo=html5)
+  ![JavaScript](https://img.shields.io/badge/JavaScript-yellow?logo=javascript)
+  ![Status](https://img.shields.io/badge/Status-Review--2%20Ready-success)
+</p>
 
 ---
 
-## Project Overview
+## 📌 Project Overview
 
-**Retail Sales & Customer Analytics** (`RetailSalesAnalytics`) is a relational database and role-based web portal developed for **Review-2** of the Data Science DBMS Cornerstone Project. The project combines:
+Retail Sales & Customer Analytics is a DBMS-based retail management and analytics system developed as part of the B.Tech Data Science Cornerstone Project at Aditya University.
 
-- A normalized **MySQL 8.0.46** relational schema with primary/foreign keys, `CHECK` constraints, a reporting view (`SalesReport`), and transaction verification (`START TRANSACTION`, `COMMIT`, `ROLLBACK`).
-- A single-file role-based frontend (`index.html`) supporting **Sign In / Register**, **Customer Storefront** workflows, and an **Admin Analytics & Inventory Dashboard**.
-- Review-2 presentation assets, SQL scripts, and viva documentation synchronized to GitHub.
+The project focuses on managing customer information, product inventory, orders, payments, and sales analytics using a relational database.
 
----
+It also provides an interactive web-based portal with separate Customer and Admin interfaces.
 
-## Team & Mentorship
+## 🎯 Project Objectives
 
-| Role | Name | Identifier / Roll No. |
-| :--- | :--- | :--- |
-| **Project Guide** | DIDDY VEERA CHAKRAM | Faculty Mentor |
-| **Team Lead / Member** | Uttam Mahto | `25B11DS590` |
-| **Team Member** | A. Balaji | `25B11DS0063` |
-| **Team Member** | K. Abhinav | `25B11IT0444` |
-| **Team Member** | K. Charan | `25B11DS210` |
+- Design a normalized relational database.
+- Manage customer and product information.
+- Maintain retail orders and payment records.
+- Implement Primary Keys and Foreign Keys.
+- Perform SQL JOIN operations.
+- Create a SalesReport database view.
+- Demonstrate COMMIT and ROLLBACK transactions.
+- Develop a role-based frontend interface.
+- Visualize sales and payment analytics.
 
-- **GitHub Repository:** `https://github.com/uttammahto2025/Retail-Sales-Customer-Analytics`
-- **Institution:** Aditya University, Surampalem
+## 🛠️ Technology Stack
 
----
+| Technology | Purpose |
+|---|---|
+| HTML5 | Frontend Structure |
+| Tailwind CSS | UI Styling |
+| JavaScript | Frontend Functionality |
+| Chart.js | Data Visualization |
+| MySQL 8.0.46 | Database |
+| MySQL Workbench | Database Management |
+| VS Code | Development Environment |
+| Git & GitHub | Version Control |
 
-## Technology Stack
+## 🗄️ Database Architecture
 
-| Layer | Tools & Technologies |
-| :--- | :--- |
-| **Relational Database** | MySQL Server `8.0.46` (`RetailSalesAnalytics`) |
-| **Database Client** | MySQL Workbench (`Local instance MySQL80`) |
-| **Frontend UI** | HTML5, Tailwind CSS (CDN), Vanilla JavaScript |
-| **Data Visualization** | Chart.js (Bar & Doughnut Charts) |
-| **Editor & Shell** | Visual Studio Code, Windows PowerShell |
-| **Version Control** | Git, GitHub (`main` branch) |
+**Database Name:** `RetailSalesAnalytics`
 
----
+The database consists of 6 normalized relational tables.
 
-## System Architecture
+| Table Name | Description | Records |
+|---|---|---:|
+| Customer | Customer information | 6 |
+| Category | Product categories | 3 |
+| Product | Product details and stock | 5 |
+| Orders | Customer orders | 5 |
+| Order_Item | Order product details | 6 |
+| Payment | Payment information | 5 |
 
-```mermaid
-flowchart LR
-    A[Auth & Role Gate<br/>Sign In / Register / Google UI] --> B[Customer Portal<br/>Search, Order Now, My Orders]
-    A --> C[Admin Dashboard<br/>KPIs, Charts, Stock Controls]
-    B --> D[(MySQL 8.0.46<br/>RetailSalesAnalytics)]
-    C --> D
-    D --> E[SalesReport View<br/>& Transaction Checks]
+**Total Tables:** 6  
+**Total Seed Records:** 30
+
+### Database Relationships
+
+- Customer → Orders (One-to-Many)
+- Category → Product (One-to-Many)
+- Orders → Order_Item (One-to-Many)
+- Product → Order_Item (One-to-Many)
+- Orders → Payment (One-to-Many)
+
+### Database Constraints
+
+- Primary Key (PK)
+- Foreign Key (FK)
+- NOT NULL
+- CHECK Constraints
+- Referential Integrity
+
+## 📦 Product Inventory
+
+| Product ID | Product Name | Category | Price | Stock |
+|---|---|---|---:|---:|
+| 101 | Wireless Mouse | Accessories | ₹799 | 42 |
+| 102 | Mechanical Keyboard | Electronics | ₹2899 | 12 |
+| 103 | USB-C Hub | Accessories | ₹1499 | 18 |
+| 104 | LED Desk Lamp | Home & Office | ₹1199 | 9 |
+| 105 | Bluetooth Speaker | Electronics | ₹2499 | 25 |
+
+## ⚡ Key Features
+
+### 👤 Customer Portal
+
+- Browse available products.
+- Search products by name and category.
+- View product prices and stock availability.
+- Place orders using Order Now.
+- View personal order history.
+- Check order status.
+
+### 🛠️ Admin Dashboard
+
+- Total Revenue (Paid Payments).
+- Total Customers.
+- Total Orders.
+- Low Stock Products.
+- Category-wise Revenue Chart.
+- Payment Status Doughnut Chart.
+
+### 📊 Management Sections
+
+| Section | Functionality |
+|---|---|
+| Inventory | Product and stock management |
+| SalesReport | Consolidated sales information |
+| Customers | Customer records |
+| Orders | Order management |
+| Payments | Payment monitoring |
+
+### 📦 Inventory Management
+
+- Reduce stock using -1 control.
+- Restock products using +5 control.
+- Monitor low-stock products.
+
+## 📈 SQL Implementation
+
+### 1. SQL JOIN Operations
+
+Multiple tables are connected using JOIN operations to retrieve customer, product, order, and payment information.
+
+### 2. SalesReport View
+
+A database view named `SalesReport` combines information from multiple related tables.
+
+**Verified Result: 6 Rows**
+
+### 3. Transaction Management
+
+The following transaction operations were successfully tested:
+
+- START TRANSACTION
+- INSERT
+- COMMIT
+- ROLLBACK
+
+**Transaction Verification:**
+
+| Operation | Result |
+|---|---|
+| INSERT + COMMIT | Successful |
+| DELETE Cleanup | Successful |
+| INSERT + ROLLBACK | Successful |
+| Rollback Verification | 0 Rows Returned |
+
+## 💰 Revenue Analysis
+
+Revenue from Paid payments in the demonstration dataset:
+
+| Payment Amount |
+|---:|
+| ₹1,598 |
+| ₹2,899 |
+| ₹3,998 |
+| **₹8,495 Total** |
+
+**Total Verified Paid Revenue: ₹8,495**
+
+## 📁 Project Structure
+
+```text
+Retail-Sales-Customer-Analytics/
+│
+├── retail_sales_analytics.sql
+├── index.html
+├── README.md
+├── .gitignore
+│
+├── REVIEW-2/
+│
+├── REVIEW 1.pptx
+│
+└── Review2_Presentation.pptx
