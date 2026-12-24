@@ -1,188 +1,160 @@
+<div align="center">
+
 # 🛒 Retail Sales & Customer Analytics
 
-### B.Tech Data Science | DBMS Cornerstone Project | Review-2
+**A relational database project with a role-based Customer and Admin web portal**
 
-<p align="center">
-  <b>Aditya University, Surampalem</b>
-</p>
+B.Tech Data Science · DBMS Cornerstone Project · Review-2<br>
+**Aditya University, Surampalem**
 
-<p align="center">
-  ![MySQL](https://img.shields.io/badge/MySQL-8.0.46-blue?logo=mysql)
-  ![HTML](https://img.shields.io/badge/HTML5-orange?logo=html5)
-  ![JavaScript](https://img.shields.io/badge/JavaScript-yellow?logo=javascript)
-  ![Status](https://img.shields.io/badge/Status-Review--2%20Ready-success)
-</p>
+<img src="https://img.shields.io/badge/MySQL-8.0.46-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL 8.0.46">
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+<img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+<img src="https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="Chart.js">
+
+[Overview](#-overview) · [Features](#-features) · [Database](#️-database-design) · [Quick Start](#-quick-start) · [Team](#-team)
+
+</div>
 
 ---
 
-## 📌 Project Overview
+## 📌 Overview
 
-Retail Sales & Customer Analytics is a DBMS-based retail management and analytics system developed as part of the B.Tech Data Science Cornerstone Project at Aditya University.
+This project manages **customers, products, orders and payments** for a retail store in a normalized MySQL database, and presents sales insights through an interactive web portal.
 
-The project focuses on managing customer information, product inventory, orders, payments, and sales analytics using a relational database.
+| 🗄️ Tables | 🌱 Seed Records | 👁️ SalesReport Rows | 💰 Paid Revenue |
+|:---:|:---:|:---:|:---:|
+| **6** | **30** | **6** | **₹8,495** |
 
-It also provides an interactive web-based portal with separate Customer and Admin interfaces.
+> [!NOTE]
+> The frontend currently runs on demo JavaScript data that mirrors the SQL schema. It is **not yet connected** to a live MySQL backend.
 
-## 🎯 Project Objectives
+## ✨ Features
 
-- Design a normalized relational database.
-- Manage customer and product information.
-- Maintain retail orders and payment records.
-- Implement Primary Keys and Foreign Keys.
-- Perform SQL JOIN operations.
-- Create a SalesReport database view.
-- Demonstrate COMMIT and ROLLBACK transactions.
-- Develop a role-based frontend interface.
-- Visualize sales and payment analytics.
+<table>
+<tr>
+<th width="50%">👤 Customer Portal</th>
+<th width="50%">🛠️ Admin Dashboard</th>
+</tr>
+<tr>
+<td valign="top">
 
-## 🛠️ Technology Stack
+- Search products by name or category
+- Live stock indicators
+- One-click **Order Now** with automatic stock deduction
+- **My Orders** with status badges
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Frontend Structure |
-| Tailwind CSS | UI Styling |
-| JavaScript | Frontend Functionality |
-| Chart.js | Data Visualization |
-| MySQL 8.0.46 | Database |
-| MySQL Workbench | Database Management |
-| VS Code | Development Environment |
-| Git & GitHub | Version Control |
+</td>
+<td valign="top">
 
-## 🗄️ Database Architecture
+- KPIs: Revenue, Customers, Orders, Low Stock (< 15)
+- Category-wise revenue bar chart
+- Payment status doughnut chart
+- Searchable tables with `-1` and `+5` stock controls
 
-**Database Name:** `RetailSalesAnalytics`
+</td>
+</tr>
+</table>
 
-The database consists of 6 normalized relational tables.
+🔐 Sign In / Create Account screen with a Customer or Admin role selector (Google Sign-In button is a UI demo).
 
-| Table Name | Description | Records |
-|---|---|---:|
-| Customer | Customer information | 6 |
-| Category | Product categories | 3 |
-| Product | Product details and stock | 5 |
-| Orders | Customer orders | 5 |
-| Order_Item | Order product details | 6 |
-| Payment | Payment information | 5 |
+## 🗄️ Database Design
 
-**Total Tables:** 6  
-**Total Seed Records:** 30
+**Database:** `RetailSalesAnalytics`
 
-### Database Relationships
+```mermaid
+erDiagram
+    Customer ||--o{ Orders : places
+    Category ||--o{ Product : contains
+    Orders ||--o{ Order_Item : includes
+    Product ||--o{ Order_Item : "appears in"
+    Orders ||--o{ Payment : "paid by"
+```
 
-- Customer → Orders (One-to-Many)
-- Category → Product (One-to-Many)
-- Orders → Order_Item (One-to-Many)
-- Product → Order_Item (One-to-Many)
-- Orders → Payment (One-to-Many)
+| Table | Stores | Rows |
+|---|---|:---:|
+| `Customer` | Name, email, phone, city | 6 |
+| `Category` | Product categories | 3 |
+| `Product` | Name, price, stock, category | 5 |
+| `Orders` | Customer, date, status | 5 |
+| `Order_Item` | Products and quantities per order | 6 |
+| `Payment` | Date, amount, method, status | 5 |
 
-### Database Constraints
+**Integrity:** `PRIMARY KEY` · `FOREIGN KEY` · `NOT NULL` · `CHECK`
 
-- Primary Key (PK)
-- Foreign Key (FK)
-- NOT NULL
-- CHECK Constraints
-- Referential Integrity
+<details>
+<summary><b>📦 View product catalogue</b></summary>
 
-## 📦 Product Inventory
-
-| Product ID | Product Name | Category | Price | Stock |
-|---|---|---|---:|---:|
+| ID | Product | Category | Price | Stock |
+|:---:|---|---|---:|---:|
 | 101 | Wireless Mouse | Accessories | ₹799 | 42 |
-| 102 | Mechanical Keyboard | Electronics | ₹2899 | 12 |
-| 103 | USB-C Hub | Accessories | ₹1499 | 18 |
-| 104 | LED Desk Lamp | Home & Office | ₹1199 | 9 |
-| 105 | Bluetooth Speaker | Electronics | ₹2499 | 25 |
+| 102 | Mechanical Keyboard | Electronics | ₹2,899 | 12 |
+| 103 | USB-C Hub | Accessories | ₹1,499 | 18 |
+| 104 | LED Desk Lamp | Home & Office | ₹1,199 | 9 |
+| 105 | Bluetooth Speaker | Electronics | ₹2,499 | 25 |
 
-## ⚡ Key Features
+</details>
 
-### 👤 Customer Portal
+## 🔍 SQL Highlights
 
-- Browse available products.
-- Search products by name and category.
-- View product prices and stock availability.
-- Place orders using Order Now.
-- View personal order history.
-- Check order status.
+**SalesReport view:** joins customer, order, product and payment data into one report.
 
-### 🛠️ Admin Dashboard
+```sql
+USE RetailSalesAnalytics;
+SELECT * FROM SalesReport;
+```
 
-- Total Revenue (Paid Payments).
-- Total Customers.
-- Total Orders.
-- Low Stock Products.
-- Category-wise Revenue Chart.
-- Payment Status Doughnut Chart.
+**Transaction control**, tested live in MySQL Workbench:
 
-### 📊 Management Sections
-
-| Section | Functionality |
+| Test | Result |
 |---|---|
-| Inventory | Product and stock management |
-| SalesReport | Consolidated sales information |
-| Customers | Customer records |
-| Orders | Order management |
-| Payments | Payment monitoring |
+| `START TRANSACTION` → `INSERT` → `COMMIT` | ✅ Row saved, then deleted as cleanup |
+| `START TRANSACTION` → `INSERT` → `ROLLBACK` | ✅ 0 rows returned |
 
-### 📦 Inventory Management
+**Paid revenue (demo data):** ₹1,598 + ₹2,899 + ₹3,998 = **₹8,495**
 
-- Reduce stock using -1 control.
-- Restock products using +5 control.
-- Monitor low-stock products.
+## 🚀 Quick Start
 
-## 📈 SQL Implementation
+```bash
+git clone https://github.com/uttammahto2025/Retail-Sales-Customer-Analytics.git
+```
 
-### 1. SQL JOIN Operations
-
-Multiple tables are connected using JOIN operations to retrieve customer, product, order, and payment information.
-
-### 2. SalesReport View
-
-A database view named `SalesReport` combines information from multiple related tables.
-
-**Verified Result: 6 Rows**
-
-### 3. Transaction Management
-
-The following transaction operations were successfully tested:
-
-- START TRANSACTION
-- INSERT
-- COMMIT
-- ROLLBACK
-
-**Transaction Verification:**
-
-| Operation | Result |
-|---|---|
-| INSERT + COMMIT | Successful |
-| DELETE Cleanup | Successful |
-| INSERT + ROLLBACK | Successful |
-| Rollback Verification | 0 Rows Returned |
-
-## 💰 Revenue Analysis
-
-Revenue from Paid payments in the demonstration dataset:
-
-| Payment Amount |
-|---:|
-| ₹1,598 |
-| ₹2,899 |
-| ₹3,998 |
-| **₹8,495 Total** |
-
-**Total Verified Paid Revenue: ₹8,495**
+1. **Database:** open `retail_sales_analytics.sql` in MySQL Workbench and run the whole script.
+2. **Frontend:** open `index.html` in any browser. An internet connection is needed for the CDN libraries.
 
 ## 📁 Project Structure
 
 ```text
 Retail-Sales-Customer-Analytics/
-│
-├── retail_sales_analytics.sql
-├── index.html
-├── README.md
-├── .gitignore
-│
-├── REVIEW-2/
-│
-├── REVIEW 1.pptx
-│
-└── Review2_Presentation.pptx
+├── retail_sales_analytics.sql   # Schema, data, joins, view, transactions
+├── index.html                   # Role-based web portal
+├── README.md                    # Project documentation
+├── REVIEW-2/                    # Review-2 assets and notes
+├── REVIEW 1.pptx                # Review-1 slides
+└── ...                          # Review-2 slides and project documents
+```
+
+## 🔮 Future Scope
+
+- Connect the portal to MySQL using a Flask or FastAPI backend
+- Add real authentication for Customer and Admin roles
+
+## 👥 Team
+
+| Name | Roll Number | Role |
+|---|---|---|
+| **Uttam Mahto** | 25B11DS590 | Team Lead |
+| A. Balaji | 25B11DS0063 | Member |
+| K. Abhinav | 25B11IT0444 | Member |
+| K. Charan | 25B11DS210 | Member |
+
+**Project Guide:** DIDDY VEERA CHAKRAM
+
+---
+
+<div align="center">
+
+⭐ *Built for the DBMS Cornerstone Project at Aditya University*
+
+</div>
